@@ -285,7 +285,7 @@ const Home = () => {
 
         {scrolled && (
           <div
-            className="categorySelect"
+            className={`categorySelect ${scrolled ? 'scrolled' : ''}`}
             role="group"
             aria-label="Drag and drop job roles"
             id="role-instructions"
