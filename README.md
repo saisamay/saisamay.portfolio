@@ -1,16 +1,29 @@
-# React + Vite
+# Sai Samay portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React and Vite portfolio deployed on Vercel. The production build emits an HTML entry for each route so bookmarks and refreshes work and shared links have page-specific metadata. Edit site metadata in `src/site.js`.
 
-Currently, two official plugins are available:
+```sh
+npm ci
+npm run dev
+npm run lint
+npm test
+npm run build
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Contact delivery
 
-## React Compiler
+Without a configured sender, the Contact page opens a prefilled draft in the visitor's email app. The visitor sends the draft from there. The direct email address works independently of the form.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+To enable direct form delivery, verify a sender domain in [Resend](https://resend.com/docs/dashboard/domains/introduction) and add these server-side environment variables to the Vercel project:
 
-## Expanding the Oxlint configuration
+| Variable | Value |
+| --- | --- |
+| `RESEND_API_KEY` | Sending key for the verified Resend domain |
+| `CONTACT_FROM` | Sender on that domain, such as `Portfolio <portfolio@mail.saisamay.me>` |
+| `CONTACT_TO` | The inbox that should receive portfolio messages |
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Keep the API key in Vercel environment settings. Redeploy after adding the variables. A visit to `/api/contact` should then return `{"available":true}`. Send a test enquiry from Contact and confirm it reaches the inbox and replies go to the visitor. Vite's local dev server uses the draft flow. To exercise the real endpoint locally, use `vercel dev` with suitable environment variables.
+
+## Adding work
+
+Projects and Publications have intentional holding states in `src/pages/Work.jsx`. Replace them with your project write-ups, live demos, and publications when those entries are ready.
