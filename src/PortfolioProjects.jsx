@@ -2,6 +2,13 @@ import { useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 
 const sections = [
+  { id: 'embedded-page', title: 'Embedded', entries: [
+    {
+      name: 'Arduino Smart Home Monitoring & Alerts',
+      description: 'An Arduino Uno prototype that reads gas/smoke, flame, rain, and ambient light sensors. It prioritizes local alarms on the LCD, buzzer, and warning LED, and switches on a night-light in low light.',
+      credit: 'DIY smart-home reference: Dharani Creations. Educational prototype, not a certified alarm system.',
+    },
+  ] },
   { id: 'programming-page', title: 'Development', entries: [
     {
       name: 'K.I.R.O.',
@@ -62,11 +69,12 @@ export default function PortfolioProjects() {
         <div className="project-section-content container">
           {entries.length ? (
             <ul className="project-list">
-              {entries.map(({ name, description, demoVideo, actions = [] }) => (
+              {entries.map(({ name, description, credit, demoVideo, actions = [] }) => (
                 <li key={name} className="project-card">
                   <div className="project-info">
                     <h3>{name}</h3>
                     <p>{description}</p>
+                    {credit && <small>{credit}</small>}
                     {demoVideo && <video controls playsInline preload="none" src={demoVideo.src}
                       poster={demoVideo.poster} aria-label={name + ' demo video'}>
                       {demoVideo.captions && <track kind="captions" src={demoVideo.captions} srcLang="en" label="English" />}
