@@ -85,7 +85,9 @@ const Footer = () => {
       </div>
 
       <div className="footer-bottom-bar">
-        <p>&copy; 2026 Sai Samay</p>
+        <p className="portfolio-copyright">
+          <span className="copyright-symbol">©</span> 2026 Sai Samay. Original portfolio content only.
+        </p>
       </div>
       <div 
         className="cursor-effects" 

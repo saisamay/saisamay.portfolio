@@ -2147,3 +2147,11 @@ details[id] { scroll-margin-top: 90px; }
 @media (max-width: 460px) {
   .categorySelect button.draggable-item { flex: 0 0 auto; padding: .4em .45em; margin: 0; font-size: clamp(.65rem, 2.8vw, .85rem); }
 }
+
+/* Content scaffolding only; typography and cards remain in the original theme. */
+.portfolio-section-links, .project-actions { display: flex; flex-wrap: wrap; gap: .6rem .9rem; }
+.portfolio-section-links { justify-content: center; margin-top: 1.25rem; }
+.portfolio-section-links a { text-decoration: underline; text-underline-offset: .2em; }
+.project-actions .project-link { max-width: 100%; }
+.project-info video { width: 100%; margin-bottom: 1rem; height: auto; }
+.portfolio-copyright .copyright-symbol { font-size: 1.45em; font-weight: 700; vertical-align: middle; }
