@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
 
 const sections = [
   { id: 'embedded-page', title: 'Embedded', entries: [
@@ -47,51 +47,95 @@ const sections = [
   ] },
 ];
 
-export default function PortfolioProjects() {
-  const { hash } = useLocation();
-  useEffect(() => {
-    const section = hash && document.getElementById(hash.slice(1));
-    if (!section) return;
-    section.open = true;
-    const frame = requestAnimationFrame(() => section.scrollIntoView({ behavior: 'instant' }));
-    return () => cancelAnimationFrame(frame);
-  }, [hash]);
 
-  return <main>
-    <header className="page-header container">
-      <h1>My Projects</h1>
-      <p className="subtitle">Selected work in software, applied AI, and interaction design.</p>
-      <nav className="portfolio-section-links" aria-label="Portfolio sections">
-        {sections.map(({ id, title }) => <Link key={id} to={'/projects#' + id}>{title}</Link>)}
-      </nav>
-    </header>
-    {sections.map(({ id, title, entries }, index) => (
-      <details key={id} id={id} open={index === 0 || undefined}>
-        <summary className="section-title project-section">{title}</summary>
-        <div className="project-section-content container">
-          {entries.length ? (
-            <ul className="project-list">
-              {entries.map(({ name, description, credit, demoVideo, actions = [] }) => (
-                <li key={name} className="project-card">
-                  <div className="project-info">
-                    <h3>{name}</h3>
-                    <p>{description}</p>
-                    {credit && <small>{credit}</small>}
-                    {demoVideo && <video controls playsInline preload="none" src={demoVideo.src}
-                      poster={demoVideo.poster} aria-label={name + ' demo video'}>
-                      {demoVideo.captions && <track kind="captions" src={demoVideo.captions} srcLang="en" label="English" />}
-                      <a href={demoVideo.src}>Open demo video</a>
-                    </video>}
-                    {actions.length > 0 && <div className="project-actions" aria-label={name + ' links'}>
-                      {actions.map(([label, href]) => <a key={label} href={href} className="project-link">{label}</a>)}
-                    </div>}
-                  </div>
-                </li>
-              ))}
-            </ul>
-          ) : <p>Selected photographs will be added here.</p>}
+const slugs = {
+  'embedded-page': 'embedded', 'programming-page': 'development', 'engineering-page': 'engineering',
+  'design-page': 'designs', 'experience-page': 'experience', 'photography-page': 'photography',
+  'publications-page': 'publications',
+};
+const itemSlugs = {
+  'K.I.R.O.': 'kiro', JODY: 'jody', 'Beyond Words': 'beyond-words',
+  'Arduino Smart Home Monitoring & Alerts': 'arduino-smart-home',
+  'K.I.R.O. interaction design': 'kiro-interaction-design', 'AI Intern · FlyRank AI': 'flyrank-ai',
+};
+const pathOf = section => section.id === 'publications-page' ? '/publications' : '/projects/' + slugs[section.id];
+
+export function PortfolioHeader({ title, description }) {
+  return <header className="portfolio-header"><h1>{title}</h1>{description && <p>{description}</p>}</header>;
+}
+
+export function PortfolioScroll() {
+  const { pathname } = useLocation();
+  useEffect(() => {
+    if (pathname !== '/') window.scrollTo({ top: 0, behavior: 'instant' });
+  }, [pathname]);
+  return null;
+}
+
+function ProjectContent({ item }) {
+  return <article className="portfolio-card portfolio-detail">
+    <p>{item.description}</p>
+    {item.credit && <p className="portfolio-note">{item.credit}</p>}
+    {item.demoVideo && <video controls playsInline preload="none" src={item.demoVideo.src}
+      poster={item.demoVideo.poster} aria-label={item.name + ' demo video'}>
+      {item.demoVideo.captions && <track kind="captions" src={item.demoVideo.captions} srcLang="en" label="English" />}
+      <a href={item.demoVideo.src}>Open demo video</a>
+    </video>}
+    {item.actions?.length > 0 && <div className="portfolio-actions">
+      {item.actions.map(([label, href]) => <a key={label} href={href} className="portfolio-button">{label}<span aria-hidden="true">→</span></a>)}
+    </div>}
+  </article>;
+}
+
+export default function PortfolioProjects({ publications = false }) {
+  const { hash } = useLocation();
+  const { sectionSlug, itemSlug } = useParams();
+  const section = publications ? sections.find(entry => entry.id === 'publications-page')
+    : sections.find(entry => slugs[entry.id] === sectionSlug);
+  if (!sectionSlug && !publications && hash) {
+    const legacy = sections.find(entry => '#' + entry.id === hash);
+    if (legacy) return <Navigate replace to={pathOf(legacy)} />;
+  }
+  if (sectionSlug === 'publications') return <Navigate replace to="/publications" />;
+  if (sectionSlug && !section) return <Navigate replace to="/projects" />;
+  const item = itemSlug && section?.entries.find(entry => itemSlugs[entry.name] === itemSlug);
+  if (itemSlug && !item) return <Navigate replace to={section ? pathOf(section) : '/projects'} />;
+
+  if (item) return <main className="portfolio-page">
+    <PortfolioHeader title={item.name} description={section.title} />
+    <div className="portfolio-content">
+      <Link className="portfolio-back" to={pathOf(section)}>← Back to {section.title}</Link>
+      <ProjectContent item={item} />
+    </div>
+  </main>;
+
+  return <main className="portfolio-page">
+    <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
+    <div className="portfolio-content">
+      {section ? <>
+        {!publications && <h2 className="portfolio-section-title">
+          <Link to="/projects" aria-label={'Close ' + section.title + ' and return to projects'}><span aria-hidden="true">▼</span>{section.title}</Link>
+        </h2>}
+        <div className="portfolio-grid">
+          {section.entries.map(entry => {
+            const action = publications ? entry.actions?.[0] : ['View ' + entry.name, pathOf(section) + '/' + itemSlugs[entry.name]];
+            return <article className="portfolio-card" key={entry.name}>
+              <h3>{entry.name}</h3>
+              <p>{entry.description}</p>
+              {action && (publications
+                ? <a className="portfolio-button" href={action[1]}>{action[0]}<span aria-hidden="true">→</span></a>
+                : <Link className="portfolio-button" to={action[1]}>{action[0]}<span aria-hidden="true">→</span></Link>)}
+            </article>;
+          })}
+          {!section.entries.length && <p>Selected photographs will be added here.</p>}
         </div>
-      </details>
-    ))}
+      </> : <nav aria-label="Project sections">
+        {sections.filter(entry => entry.id !== 'publications-page').map(entry => (
+          <Link className="portfolio-category" key={entry.id} to={pathOf(entry)}>
+            <span aria-hidden="true">▶</span>{entry.title}
+          </Link>
+        ))}
+      </nav>}
+    </div>
   </main>;
 }

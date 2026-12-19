@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { PortfolioHeader } from '../../PortfolioProjects';
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
@@ -16,12 +17,9 @@ const Contact = () => {
   };
 
   return (
-    <>
-      <header className="page-header container">
-        <h1>Let's Connect!</h1>
-      </header>
-
-      <main className="container">
+    <main className="portfolio-page">
+      <PortfolioHeader title="Contact" description="Have a project in mind? Let’s talk." />
+      <div className="portfolio-content portfolio-contact">
         {formMessage && (
           <div id="form-messages" className={`form-messages ${formMessage.type}`} role="alert" aria-live="polite" aria-atomic="true">
             {formMessage.text}
@@ -88,8 +86,8 @@ const Contact = () => {
             <span className="button-text">Open email draft</span>
           </button>
         </form>
-      </main>
-    </>
+      </div>
+    </main>
   );
 };
 

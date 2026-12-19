@@ -2155,3 +2155,39 @@ details[id] { scroll-margin-top: 90px; }
 .project-actions .project-link { max-width: 100%; }
 .project-info video { width: 100%; margin-bottom: 1rem; height: auto; }
 .portfolio-copyright .copyright-symbol { font-size: 1.45em; font-weight: 700; vertical-align: middle; }
+
+/* Section pages use Samay's reference. Home and footer keep their original presentation. */
+.portfolio-page { --section-ink: #171717; --section-edge: #e7e7e7; --section-accent: #efa847; color: var(--section-ink); background: #fff; }
+.portfolio-header { max-width: 1028px; margin: 0 auto; padding: clamp(3rem, 6vw, 5rem) 24px clamp(2.75rem, 6vw, 5rem); text-align: center; }
+.portfolio-header h1 { font-size: clamp(2.2rem, 4vw, 3rem); font-weight: 750; line-height: 1.1; overflow-wrap: anywhere; }
+.portfolio-header h1::after { content: ''; display: block; width: 84px; height: 5px; margin: 1rem auto 1.55rem; background: var(--section-accent); border-radius: 8px; }
+.portfolio-header p { font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.5; font-weight: 400; max-width: 42rem; margin: 0 auto; }
+.portfolio-content { width: min(calc(100% - 40px), 980px); margin: 0 auto clamp(3rem, 7vw, 6rem); padding-top: clamp(1.25rem, 4vw, 2.9rem); border-top: 1px solid var(--section-edge); }
+.portfolio-category, .portfolio-section-title a { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: var(--section-ink); font-family: var(--font-secondary); font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 700; }
+.portfolio-category { min-height: 3.5rem; padding: .6rem 0; border-bottom: 1px solid var(--section-edge); }
+.portfolio-category span, .portfolio-section-title span { color: var(--section-accent); font-size: .86em; }
+.portfolio-category:hover { text-decoration: underline; text-underline-offset: .22em; }
+.portfolio-section-title { margin-bottom: clamp(1.15rem, 3vw, 2rem); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2vw, 1.5rem); align-items: stretch; }
+.portfolio-card { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; background: #fff; padding: clamp(1rem, 2.8vw, 1.55rem); border: 1px solid var(--section-edge); border-top: 5px solid var(--section-accent); border-radius: 10px; min-width: 0; box-shadow: 0 5px 12px #0002; overflow-wrap: anywhere; }
+.portfolio-card h3, .portfolio-card h2 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.2; }
+.portfolio-card p { font-size: 1rem; font-weight: 400; line-height: 1.65; }
+.portfolio-button { background: var(--section-ink); color: white; display: inline-flex; align-items: center; gap: .65rem; max-width: 100%; min-height: 44px; padding: .6rem 1.2rem; border-radius: 9px; font-weight: 500; margin-top: auto; }
+.portfolio-button span { color: var(--section-accent); flex: none; }
+.portfolio-button:hover { background: #363636; }
+.portfolio-page :is(a,button):focus-visible { outline: 3px solid #a95a00; outline-offset: 4px; }
+.portfolio-back { display: inline-block; margin-bottom: 1rem; text-decoration: underline; text-underline-offset: .2em; }
+.portfolio-detail { max-width: 760px; }
+.portfolio-detail video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 8px; background: #171717; }
+.portfolio-detail .portfolio-note { color: #555; font-size: .92rem; }
+.portfolio-actions { display: flex; flex-wrap: wrap; gap: .65rem; }
+.portfolio-about { flex-direction: row; align-items: center; gap: clamp(1rem, 3vw, 2rem); }
+.portfolio-about p { margin: .7rem 0 1rem; }
+.portfolio-about img { display: block; width: clamp(100px, 20vw, 180px); height: auto; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
+.portfolio-contact { max-width: 720px; }
+.portfolio-contact form { width: 100%; max-width: 100%; }
+:is(.desktop-app-container,.mobile-app-container):has(.portfolio-page) .navbar { background: #fff; border-bottom: 1px solid #e7e7e7; }
+@media (max-width: 650px) {
+  .portfolio-grid { grid-template-columns: minmax(0,1fr); }
+  .portfolio-about { flex-direction: column; align-items: flex-start; }
+}
