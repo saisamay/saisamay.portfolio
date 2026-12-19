@@ -6,6 +6,8 @@ const sections = [
     {
       name: 'Arduino Smart Home Monitoring & Alerts',
       description: 'An Arduino Uno prototype that reads gas/smoke, flame, rain, and ambient light sensors. It prioritizes local alarms on the LCD, buzzer, and warning LED, and switches on a night-light in low light.',
+      demoVideo: { src: '/demos/arduino-smart-home-demo.mp4' },
+      actions: [['Open demo video', '/demos/arduino-smart-home-demo.mp4']],
       credit: 'DIY smart-home reference: Dharani Creations. Educational prototype, not a certified alarm system.',
     },
   ] },
