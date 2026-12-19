@@ -8,15 +8,15 @@ const wordDelay = 150;
 const categories = [
   'Engineer',
   'Designer',
-  'Photographer',
-  'Programmer',
+  'Researcher',
+  'Developer',
 ];
 
 const redirects = {
   Engineer: '/projects#engineering-page',
   Designer: '/projects#design-page',
-  Photographer: '/projects#photography-page',
-  Programmer: '/projects#programming-page',
+  Researcher: '/projects#publications-page',
+  Developer: '/projects#programming-page',
 };
 
 const vowelRegex = /^[aeiouAEIOU]$/;
@@ -301,11 +301,11 @@ const Home = () => {
               }
 
               return (
-                <span
+                <button
                   key={role}
                   id={role}
                   className="draggable-item"
-                  draggable="true"
+                  draggable="true" type="button" onClick={() => navigate(redirects[role])}
                   onDragStart={(event) =>
                     handleDragStart(event, role)
                   }
@@ -330,7 +330,7 @@ const Home = () => {
                   >
                     ]
                   </span>
-                </span>
+                </button>
               );
             })}
           </div>

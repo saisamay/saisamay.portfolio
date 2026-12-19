@@ -3,7 +3,6 @@ import { useState } from 'react';
 const Contact = () => {
   const [formData, setFormData] = useState({ name: '', email: '', phone: '', message: '' });
   const [formMessage, setFormMessage] = useState(null);
-  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
@@ -11,13 +10,9 @@ const Contact = () => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    setIsSubmitting(true);
-    // Dummy submit logic, as EmailJS requires real keys and setup
-    setTimeout(() => {
-      setFormMessage({ type: 'success', text: 'Message sent successfully!' });
-      setIsSubmitting(false);
-      setFormData({ name: '', email: '', phone: '', message: '' });
-    }, 1000);
+    const body = [`Name: ${formData.name}`, `Reply to: ${formData.email}`, '', formData.message].join('\n');
+    window.location.href = `mailto:saisamaysilla@gmail.com?subject=${encodeURIComponent('Portfolio inquiry')}&body=${encodeURIComponent(body)}`;
+    setFormMessage({ type: 'notice', text: 'Send the draft from your email app. If nothing opened, email saisamaysilla@gmail.com directly.' });
   };
 
   return (
@@ -33,7 +28,7 @@ const Contact = () => {
           </div>
         )}
 
-        <form id="contact-form" noValidate onSubmit={handleSubmit}>
+        <form id="contact-form" onSubmit={handleSubmit}>
           <div className="form-group">
             <label htmlFor="name">
               Full Name <span className="required" aria-label="required">*</span>
@@ -43,7 +38,7 @@ const Contact = () => {
               id="name" 
               name="name" 
               required 
-              aria-describedby="name-hint name-error" 
+              aria-describedby="name-hint" 
               autoComplete="name"
               value={formData.name}
               onChange={handleChange}
@@ -60,29 +55,12 @@ const Contact = () => {
               id="email" 
               name="email" 
               required 
-              aria-describedby="email-hint email-error" 
+              aria-describedby="email-hint" 
               autoComplete="email"
               value={formData.email}
               onChange={handleChange}
             />
             <div id="email-hint" className="field-hint">I'll use this to respond to your message</div>
-          </div>
-
-          <div className="form-group">
-            <label htmlFor="phone">
-              Phone Number <span className="optional">(optional)</span>
-            </label>
-            <input 
-              type="tel" 
-              id="phone" 
-              name="phone" 
-              pattern="\(\d{3}\) \d{3}-\d{4}" 
-              aria-describedby="phone-hint phone-error" 
-              autoComplete="tel"
-              value={formData.phone}
-              onChange={handleChange}
-            />
-            <div id="phone-hint" className="field-hint">Format: (123) 456-7890</div>
           </div>
 
           <div className="form-group message-group">
@@ -93,22 +71,21 @@ const Contact = () => {
               id="message" 
               name="message" 
               required 
-              aria-describedby="message-hint message-error message-counter" 
+              aria-describedby="message-hint message-counter" 
               placeholder="Give me your best project ideas!"
-              value={formData.message}
+              maxLength={1500} value={formData.message}
               onChange={handleChange}
             ></textarea>
             <div className="message-footer">
               <div id="message-hint" className="field-hint">Drop your message here</div>
               <div id="message-counter" className="character-counter" aria-live="polite">
-                {formData.message.length}/50
+                {formData.message.length}/1500
               </div>
             </div>
           </div>
 
-          <button type="submit" className="submit-button" disabled={isSubmitting}>
-            <span className="button-text">{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-            {isSubmitting && <span className="button-spinner" aria-hidden="true"></span>}
+          <button type="submit" className="submit-button">
+            <span className="button-text">Open email draft</span>
           </button>
         </form>
       </main>

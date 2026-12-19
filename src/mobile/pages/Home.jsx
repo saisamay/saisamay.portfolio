@@ -6,6 +6,13 @@ const typingSpeed = 100;
 const wordDelay = 150;
 const vowelRegex = /^[aeiouAEIOU]$/;
 
+const redirects = {
+      "Engineer": "/projects#engineering-page",
+      "Designer": "/projects#design-page",
+      "Researcher": "/projects#publications-page",
+      "Developer": "/projects#programming-page"
+    };
+
 const Home = () => {
   const navigate = useNavigate();
   const [typedText, setTypedText] = useState('');
@@ -90,12 +97,7 @@ const Home = () => {
     setDropZoneItem(id);
     
     // Redirect based on category
-    const redirects = {
-      "Engineer": "/projects#engineering-page",
-      "Designer": "/projects#design-page",
-      "Photographer": "/projects#photography-page",
-      "Programmer": "/projects#programming-page"
-    };
+
     
     if (redirects[id]) {
       setTimeout(() => {
@@ -115,7 +117,8 @@ const Home = () => {
     return initialText + " a";
   };
 
-  const categories = ["Engineer", "Designer", "Photographer", "Programmer"];
+  
+  const categories = ["Engineer", "Designer", "Researcher", "Developer"];
 
   return (
     <main>
@@ -195,17 +198,17 @@ const Home = () => {
       >
         {categories.map(cat => (
           cat !== dropZoneItem && (
-            <span 
+            <button 
               key={cat}
               id={cat} 
               className="draggable-item" 
-              draggable="true"
+              draggable="true" type="button" onClick={() => navigate(redirects[cat])}
               onDragStart={(e) => handleDragStart(e, cat)}
               onDragEnd={() => setDraggedItem(null)}
               style={{ opacity: draggedItem === cat ? 0.5 : 1 }}
             >
               <span className="bracket" aria-hidden="true">[</span>{cat}<span className="bracket" aria-hidden="true">]</span>
-            </span>
+            </button>
           )
         ))}
       </div>

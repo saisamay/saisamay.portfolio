@@ -1,27 +1,29 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 const navItems = [
   { label: 'About', path: '/about' },
-  { label: 'Skills', path: '/skills' },
-  { label: 'Experience', path: '/experience' },
   { label: 'Projects', path: '/projects' },
-  { label: 'Certifications', path: '/certifications' },
+  { label: 'Publications', path: '/projects#publications-page' },
   { label: 'Contact', path: '/contact' },
 ];
 
 const Navbar = () => {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
-  const openSidebar = () => {
-    setSidebarOpen(true);
+  useEffect(() => {
+    if (!sidebarOpen) return;
+    const old = document.body.style.overflow;
+    const onKey = (event) => { if (event.key === 'Escape') setSidebarOpen(false); };
     document.body.style.overflow = 'hidden';
-  };
-
-  const closeSidebar = () => {
-    setSidebarOpen(false);
-    document.body.style.overflow = 'auto';
-  };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = old;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [sidebarOpen]);
+  const openSidebar = () => setSidebarOpen(true);
+  const closeSidebar = () => setSidebarOpen(false);
 
   return (
     <>
@@ -58,7 +60,7 @@ const Navbar = () => {
           {/* ==================== RESUME ==================== */}
 
           <a
-            href="/Assets/Sai_Samay_Resume.pdf"
+            href="/Assets/Samay.pdf"
             className="resume-button"
             target="_blank"
             rel="noopener noreferrer"
@@ -94,6 +96,7 @@ const Navbar = () => {
       <ul
         className={`sidebar ${sidebarOpen ? 'active' : ''}`}
         aria-hidden={!sidebarOpen}
+        inert={!sidebarOpen}
       >
 
         <li className="sidebar-close">
@@ -134,7 +137,7 @@ const Navbar = () => {
 
         <li>
           <a
-            href="/Assets/Sai_Samay_Resume.pdf"
+            href="/Assets/Samay.pdf"
             onClick={closeSidebar}
           >
             Download Resume
