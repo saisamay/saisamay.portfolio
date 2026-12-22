@@ -1,12 +1,24 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": "npm run build",
-  "outputDirectory": "dist",
-  "cleanUrls": true,
-  "redirects": [
-    { "source": "/Assets/Sai_Samay_Resume.pdf", "destination": "/Assets/Samay.pdf", "permanent": false },
-    { "source": "/skills", "destination": "/about", "permanent": false },
-    { "source": "/experience", "destination": "/about", "permanent": false },
-    { "source": "/certifications", "destination": "/about", "permanent": false }
+  "rewrites": [
+    {
+      "source": "/about",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/projects/:path*",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/publications",
+      "destination": "/index.html"
+    }
   ]
 }
