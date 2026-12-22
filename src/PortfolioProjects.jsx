@@ -1,6 +1,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import PortfolioShowcase from './PortfolioShowcase';
+import PortfolioExperience from './PortfolioExperience';
 
 const sections = [
   { id: 'embedded-page', title: 'Embedded', entries: [
@@ -39,9 +40,7 @@ const sections = [
   { id: 'design-page', title: 'Designs', entries: [
     { name: 'K.I.R.O. interaction design', description: 'A game-first feed, a shared full-screen player, and a creation flow that takes an idea from prompt to playable game.' },
   ] },
-  { id: 'experience-page', title: 'Experience', entries: [
-    { name: 'AI Intern · FlyRank AI', description: 'Machine learning internship.' },
-  ] },
+  { id: 'experience-page', title: 'Experience', entries: [] },
   { id: 'publications-page', title: 'Publications', entries: [
     {
       name: 'HELPR',
@@ -62,7 +61,7 @@ const slugs = {
 const itemSlugs = {
   'K.I.R.O.': 'kiro', JODY: 'jody', 'Beyond Words': 'beyond-words',
   'Arduino Smart Home Monitoring & Alerts': 'arduino-smart-home',
-  'K.I.R.O. interaction design': 'kiro-interaction-design', 'AI Intern · FlyRank AI': 'flyrank-ai', HELPR: 'helpr',
+  'K.I.R.O. interaction design': 'kiro-interaction-design', HELPR: 'helpr',
 };
 const pathOf = section => section.id === 'publications-page' ? '/publications' : '/projects/' + slugs[section.id];
 
@@ -199,6 +198,10 @@ export default function PortfolioProjects({ publications = false }) {
     if (legacy) return <Navigate replace to={pathOf(legacy)} />;
   }
   if (sectionSlug === 'publications') return <Navigate replace to="/publications" />;
+  if (sectionSlug === 'experience') {
+    if (itemSlug) return <Navigate replace to="/projects/experience" />;
+    return <PortfolioExperience header={<PortfolioHeader title="Experience" description="My journey through technology and business." />} />;
+  }
   if (sectionSlug && !section) return <Navigate replace to="/projects" />;
   const item = itemSlug && section?.entries.find(entry => itemSlugs[entry.name] === itemSlug);
   if (itemSlug && !item) return <Navigate replace to={section ? pathOf(section) : '/projects'} />;

@@ -22,3 +22,6 @@ Experience and Publications remain independent. The approved About source and st
 
 ## Publications showcase
 Publications uses the same responsive showcase as Projects, with full source link and verified co-author credit. HELPR DOI 10.1109/ICMCSI67283.2026.11412521, ICMCSI 2026, pp. 672–677. Citation graphic is an original portfolio asset, not a copy of the publisher's paper. Bibliographic references: https://scixplorer.org/abs/2026icmc.conf..672M/abstract and https://eurekamag.com/research/105/334/105334845.php . No individual experimental contribution is claimed.
+
+## Experience timeline
+The Experience page is a two-part timeline: selectable role milestones and one scroll-snap role card at a time. Samay identified Vervilo / Woofback as his current SEO sales role; FlyRank AI is an AI internship. Exact employment dates and individual achievements are intentionally omitted until supplied. No proof or certificate sections are displayed; old experience detail URLs redirect to the timeline.

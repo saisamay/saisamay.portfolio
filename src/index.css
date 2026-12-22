@@ -2282,3 +2282,40 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
 /* Publication details in the shared showcase, without changing project cards. */
 .portfolio-showcase-copy .portfolio-publication-meta { color: #684512; font-size: .86rem; font-weight: 600; }
 .portfolio-showcase-copy .portfolio-publication-authors { color: #555; font-size: .86rem; line-height: 1.65; }
+
+/* Experience follows a chronological rail and the portfolio's native scroll-snap cards. */
+.portfolio-experience-layout { display: grid; grid-template-columns: minmax(210px, .36fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: start; }
+.portfolio-career-nav ol { list-style: none; margin: 0; padding: .6rem 0 .6rem 1.45rem; position: relative; }
+.portfolio-career-nav ol::before { content: ""; position: absolute; top: 1.65rem; bottom: 2.4rem; left: .37rem; width: 2px; background: #ead4af; }
+.portfolio-career-nav li { position: relative; margin: 0 0 1.2rem; }
+.portfolio-career-nav li:last-child { margin-bottom: 0; }
+.portfolio-career-nav li::before { content: ""; position: absolute; top: 1.05rem; left: -1.47rem; width: 13px; height: 13px; background: #fff; border: 2px solid #da9a43; border-radius: 50%; }
+.portfolio-career-nav li[data-active="true"]::before { background: var(--section-accent); box-shadow: 0 0 0 4px #f8e6ca; }
+.portfolio-career-nav button { text-align: left; display: flex; flex-direction: column; gap: .45rem; width: 100%; min-width: 0; padding: .85rem .95rem; border: 1px solid transparent; background: transparent; border-radius: 10px; color: var(--section-ink); font-family: inherit; cursor: pointer; }
+.portfolio-career-nav li[data-active="true"] button { border-color: #efcf9f; background: #fff7ea; }
+.portfolio-career-nav button:hover { border-color: #efcf9f; }
+.portfolio-career-status { font-size: .73rem; color: #82501c; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.portfolio-career-nav strong { font-family: var(--font-secondary); line-height: 1.3; font-size: 1.05rem; overflow-wrap: anywhere; }
+.portfolio-career-role { font-size: .86rem; color: #555; }
+.portfolio-experience-detail { min-width: 0; }
+.portfolio-experience-track { position: relative; block-size: var(--experience-panel-height, 18rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+.portfolio-experience-track::-webkit-scrollbar { display: none; width: 0; }
+.portfolio-experience-track:focus-visible { outline: 2px solid var(--section-accent); outline-offset: 4px; border-radius: 6px; }
+.portfolio-experience-slide { min-block-size: 100%; scroll-snap-align: start; scroll-snap-stop: always; padding: .25rem .4rem .65rem; }
+.portfolio-experience-panel { gap: .8rem; padding: clamp(1.2rem, 3vw, 2rem); }
+.portfolio-experience-panel[data-active="true"] { animation: project-showcase-enter 360ms cubic-bezier(.2,.8,.25,1) both; }
+.portfolio-experience-panel h2 { font-size: clamp(1.7rem, 3.3vw, 2.5rem); }
+.portfolio-experience-panel h3 { font-size: clamp(1.05rem, 2vw, 1.35rem); color: #605743; }
+.portfolio-experience-status { border: 1px solid var(--section-edge); border-radius: 999px; padding: .25rem .65rem; font-size: .78rem; font-weight: 600; color: #555; }
+.portfolio-experience-status[data-current="true"] { color: #6d4113; border-color: #efcf9f; background: #fff7ea; }
+.portfolio-experience-areas { display: flex; flex-wrap: wrap; gap: .55rem; }
+.portfolio-experience-areas span { font-size: .8rem; color: #655942; background: #f6f1e9; border-radius: 999px; padding: .35rem .65rem; }
+.portfolio-experience-hint { font-size: .85rem; color: #555; margin-top: .75rem; }
+@media (max-width: 650px) {
+  .portfolio-experience-layout { grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+  .portfolio-career-nav ol { padding-block: 0; }
+  .portfolio-career-nav li { margin-bottom: .45rem; }
+  .portfolio-career-nav button { padding: .6rem .8rem; }
+  .portfolio-experience-track { overscroll-behavior-y: auto; }
+}
+@media (prefers-reduced-motion: reduce) { .portfolio-experience-panel[data-active="true"] { animation: none; } }
