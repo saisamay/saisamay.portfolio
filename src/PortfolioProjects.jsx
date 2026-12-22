@@ -43,7 +43,13 @@ const sections = [
     { name: 'AI Intern · FlyRank AI', description: 'Machine learning internship.' },
   ] },
   { id: 'publications-page', title: 'Publications', entries: [
-    { name: 'HELPR', description: 'Helmet Enforcement and License Plate Reconnaissance. ICMCSI 2026, pp. 672–677.', actions: [['Read paper', 'https://doi.org/10.1109/ICMCSI67283.2026.11412521']] },
+    {
+      name: 'HELPR',
+      description: 'Helmet Enforcement and License Plate Reconnaissance Using YOLOv8 and EasyOCR for Real-Time Traffic Surveillance',
+      publicationMeta: 'Co-author · ICMCSI 2026 · pp. 672–677',
+      authors: 'Kumar Manthri, S. Sai Samay, T. N. Chandra Sahith, Anjali T.',
+      actions: [['Read paper', 'https://doi.org/10.1109/ICMCSI67283.2026.11412521']],
+    },
   ] },
 ];
 
@@ -56,7 +62,7 @@ const slugs = {
 const itemSlugs = {
   'K.I.R.O.': 'kiro', JODY: 'jody', 'Beyond Words': 'beyond-words',
   'Arduino Smart Home Monitoring & Alerts': 'arduino-smart-home',
-  'K.I.R.O. interaction design': 'kiro-interaction-design', 'AI Intern · FlyRank AI': 'flyrank-ai',
+  'K.I.R.O. interaction design': 'kiro-interaction-design', 'AI Intern · FlyRank AI': 'flyrank-ai', HELPR: 'helpr',
 };
 const pathOf = section => section.id === 'publications-page' ? '/publications' : '/projects/' + slugs[section.id];
 
@@ -92,6 +98,7 @@ const isProjectSection = section => section && !['experience-page', 'publication
 const projectEntries = sections.filter(isProjectSection).flatMap(section =>
   section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
 const projectHash = slug => '#project-' + slug;
+const publicationEntries = sections.filter(section => section.id === 'publications-page').flatMap(section => section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
 
 function ProjectCard({ section, item, publication = false, heading: Heading = 'h3' }) {
   const action = publication ? item.actions?.[0] : ['View ' + item.name, pathOf(section) + '/' + itemSlugs[item.name]];
@@ -104,9 +111,11 @@ function ProjectCard({ section, item, publication = false, heading: Heading = 'h
   </article>;
 }
 
-function ProjectFeed({ initialSection, requestedSlug }) {
+function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
+  const entries = publications ? publicationEntries : projectEntries;
+  const noun = publications ? 'publications' : 'projects';
   const regionRef = useRef(null);
-  const initialIndex = Math.max(0, projectEntries.findIndex(entry => requestedSlug
+  const initialIndex = Math.max(0, entries.findIndex(entry => requestedSlug
     ? entry.slug === requestedSlug : entry.section.id === initialSection));
   const indexRef = useRef(initialIndex);
   const [index, setIndex] = useState(initialIndex);
@@ -152,26 +161,26 @@ function ProjectFeed({ initialSection, requestedSlug }) {
     });
     if (indexRef.current !== nearest) { indexRef.current = nearest; setIndex(nearest); }
     // Update the address only once a card has landed, so browser Back restores it.
-    if (distance <= 1 && projectEntries[nearest]) {
-      const hash = projectHash(projectEntries[nearest].slug);
+    if (distance <= 1 && entries[nearest]) {
+      const hash = publications ? '#publication-' + entries[nearest].slug : projectHash(entries[nearest].slug);
       if (location.hash !== hash) navigate({ pathname: location.pathname, search: location.search, hash }, { replace: true, preventScrollReset: true });
     }
   };
 
   return <main className="portfolio-page">
-    <PortfolioHeader title="My Projects" description="Selected work in software, applied AI, and interaction design." />
+    <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
     <div className="portfolio-content">
       <div className="portfolio-project-feed" ref={regionRef} role="region" tabIndex={0}
-        aria-label="Projects, scroll to move between projects" onScroll={onScroll}>
-        {projectEntries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>
+        aria-label={publications ? 'Publications, scroll to move between papers' : 'Projects, scroll to move between projects'} onScroll={onScroll}>
+        {entries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>
           <div className="portfolio-project-slide-content">
-            <PortfolioShowcase item={item} slug={slug} detailPath={pathOf(section) + '/' + slug} active={projectEntries[index]?.slug === slug} />
+            <PortfolioShowcase item={item} slug={slug} detailPath={pathOf(section) + '/' + slug} active={entries[index]?.slug === slug} publication={publications} />
           </div>
         </section>)}
       </div>
-      <div className="portfolio-project-feed-footer">
-        <span aria-hidden="true">{index + 1} / {projectEntries.length} · Scroll between projects ↕</span>
-      </div>
+      {(!publications || entries.length > 1) && <div className="portfolio-project-feed-footer">
+        <span aria-hidden="true">{index + 1} / {entries.length} · Scroll between {noun} ↕</span>
+      </div>}
     </div>
   </main>;
 }
@@ -179,6 +188,10 @@ function ProjectFeed({ initialSection, requestedSlug }) {
 export default function PortfolioProjects({ publications = false }) {
   const { hash } = useLocation();
   const { sectionSlug, itemSlug } = useParams();
+  if (publications) {
+    const requestedSlug = hash.startsWith('#publication-') ? hash.slice('#publication-'.length) : undefined;
+    return <ProjectFeed key="publications" requestedSlug={requestedSlug} publications />;
+  }
   const section = publications ? sections.find(entry => entry.id === 'publications-page')
     : sections.find(entry => slugs[entry.id] === sectionSlug);
   if (!sectionSlug && !publications && hash) {
@@ -200,7 +213,7 @@ export default function PortfolioProjects({ publications = false }) {
 
   if (!publications && (!section || isProjectSection(section))) {
     const requestedSlug = hash.startsWith('#project-') ? hash.slice('#project-'.length) : undefined;
-    return <ProjectFeed initialSection={section?.id} requestedSlug={requestedSlug} />;
+    return <ProjectFeed key="projects" initialSection={section?.id} requestedSlug={requestedSlug} />;
   }
 
   // Experience and Publications remain independent portfolio pages.

@@ -18,3 +18,7 @@ Projects opens directly into the larger showcase. Each project snaps into place 
 - Beyond Words: screenshot of the actual public frontend rendered locally with its original styling, without invoking a voice session or claiming live backend availability.
 
 Experience and Publications remain independent. The approved About source and styles are unchanged.
+
+
+## Publications showcase
+Publications uses the same responsive showcase as Projects, with full source link and verified co-author credit. HELPR DOI 10.1109/ICMCSI67283.2026.11412521, ICMCSI 2026, pp. 672–677. Citation graphic is an original portfolio asset, not a copy of the publisher's paper. Bibliographic references: https://scixplorer.org/abs/2026icmc.conf..672M/abstract and https://eurekamag.com/research/105/334/105334845.php . No individual experimental contribution is claimed.

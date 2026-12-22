@@ -6,6 +6,7 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
+  helpr: [still('helpr-citation.svg', 'Citation preview · not the manuscript')],
   'arduino-smart-home': [
     clip('/demos/arduino-smart-home-demo.mp4', 'arduino-21.webp', 'Hardware demo'),
     still('arduino-21.webp', 'Completed Arduino prototype'),
@@ -96,12 +97,16 @@ function MediaGallery({ slug, name, active }) {
   </div>;
 }
 
-export default function PortfolioShowcase({ item, slug, detailPath, active }) {
+export default function PortfolioShowcase({ item, slug, detailPath, active, publication = false }) {
   return <article className="portfolio-showcase portfolio-card" data-active={active}>
     <div className="portfolio-showcase-copy">
       <h2>{item.name}</h2>
       <p>{item.description}</p>
-      <Link className="portfolio-button" to={detailPath}>View {item.name}<span aria-hidden="true">→</span></Link>
+      {publication ? <>
+        <p className="portfolio-publication-meta">{item.publicationMeta}</p>
+        <p className="portfolio-publication-authors">{item.authors}</p>
+        <a className="portfolio-button" href={item.actions[0][1]}>Read paper<span aria-hidden="true">→</span></a>
+      </> : <Link className="portfolio-button" to={detailPath}>View {item.name}<span aria-hidden="true">→</span></Link>}
     </div>
     <MediaGallery slug={slug} name={item.name} active={active} />
   </article>;

@@ -2278,3 +2278,7 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
   .project-media-dialog-stage img, .project-media-dialog-stage video { max-height: 66dvh; }
 }
 @media (prefers-reduced-motion: reduce) { .portfolio-showcase[data-active="true"] { animation: none; } }
+
+/* Publication details in the shared showcase, without changing project cards. */
+.portfolio-showcase-copy .portfolio-publication-meta { color: #684512; font-size: .86rem; font-weight: 600; }
+.portfolio-showcase-copy .portfolio-publication-authors { color: #555; font-size: .86rem; line-height: 1.65; }
