@@ -77,7 +77,6 @@ export default function HomeRolePreview({ role, onClose }) {
       <footer className="role-preview-actions">
         <Link className="role-preview-cta" to={content.to}>{content.cta} <span aria-hidden="true">→</span></Link>
         {content.extra && <a className="role-preview-secondary" href={content.extra.href}>{content.extra.label}</a>}
-        <button type="button" className="role-preview-secondary" onClick={onClose}>Try another role</button>
       </footer>
     </div>}
   </dialog>;
