@@ -97,9 +97,9 @@ export default function PortfolioProjects({ publications = false }) {
     if (legacy) return <Navigate replace to={pathOf(legacy)} />;
   }
   if (sectionSlug === 'publications') return <Navigate replace to="/publications" />;
-  if (sectionSlug && !section) return <Navigate replace to="/projects" />;
+  if (!section) return <Navigate replace to="/projects/embedded" />;
   const item = itemSlug && section?.entries.find(entry => itemSlugs[entry.name] === itemSlug);
-  if (itemSlug && !item) return <Navigate replace to={section ? pathOf(section) : '/projects'} />;
+  if (itemSlug && !item) return <Navigate replace to={pathOf(section)} />;
 
   if (item) return <main className="portfolio-page">
     <PortfolioHeader title={item.name} description={section.title} />
@@ -112,10 +112,7 @@ export default function PortfolioProjects({ publications = false }) {
   return <main className="portfolio-page">
     <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
     <div className="portfolio-content">
-      {section ? <>
-        {!publications && <h2 className="portfolio-section-title">
-          <Link to="/projects" aria-label={'Close ' + section.title + ' and return to projects'}><span aria-hidden="true">▼</span>{section.title}</Link>
-        </h2>}
+      {!publications && <h2 className="portfolio-section-title">{section.title}</h2>}
         <div className="portfolio-grid">
           {section.entries.map(entry => {
             const action = publications ? entry.actions?.[0] : ['View ' + entry.name, pathOf(section) + '/' + itemSlugs[entry.name]];
@@ -129,12 +126,10 @@ export default function PortfolioProjects({ publications = false }) {
           })}
           {!section.entries.length && <p>Selected photographs will be added here.</p>}
         </div>
-      </> : <nav aria-label="Project sections">
-        {sections.filter(entry => entry.id !== 'publications-page').map(entry => (
-          <Link className="portfolio-category" key={entry.id} to={pathOf(entry)}>
-            <span aria-hidden="true">▶</span>{entry.title}
-          </Link>
-        ))}
+      {!publications && <nav className="portfolio-section-nav" aria-label="Project sections">
+        {sections.filter(entry => entry.id !== 'publications-page').map(entry => entry.id === section.id
+          ? <span key={entry.id} className="portfolio-section-chip" aria-current="page">{entry.title}</span>
+          : <Link key={entry.id} className="portfolio-section-chip" to={pathOf(entry)}>{entry.title}</Link>)}
       </nav>}
     </div>
   </main>;

@@ -2163,11 +2163,11 @@ details[id] { scroll-margin-top: 90px; }
 .portfolio-header h1::after { content: ''; display: block; width: 84px; height: 5px; margin: 1rem auto 1.55rem; background: var(--section-accent); border-radius: 8px; }
 .portfolio-header p { font-size: clamp(1rem, 2vw, 1.2rem); line-height: 1.5; font-weight: 400; max-width: 42rem; margin: 0 auto; }
 .portfolio-content { width: min(calc(100% - 40px), 980px); margin: 0 auto clamp(3rem, 7vw, 6rem); padding-top: clamp(1.25rem, 4vw, 2.9rem); border-top: 1px solid var(--section-edge); }
-.portfolio-category, .portfolio-section-title a { display: flex; align-items: center; gap: .85rem; text-decoration: none; color: var(--section-ink); font-family: var(--font-secondary); font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 700; }
-.portfolio-category { min-height: 3.5rem; padding: .6rem 0; border-bottom: 1px solid var(--section-edge); }
-.portfolio-category span, .portfolio-section-title span { color: var(--section-accent); font-size: .86em; }
-.portfolio-category:hover { text-decoration: underline; text-underline-offset: .22em; }
-.portfolio-section-title { margin-bottom: clamp(1.15rem, 3vw, 2rem); }
+.portfolio-section-title { color: var(--section-ink); font-family: var(--font-secondary); font-size: clamp(1.3rem, 2.5vw, 1.8rem); font-weight: 700; margin-bottom: clamp(1.15rem, 3vw, 2rem); }
+.portfolio-section-nav { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: clamp(1.75rem, 4vw, 3rem); padding-top: 1rem; border-top: 1px solid var(--section-edge); align-items: center; }
+.portfolio-section-chip { display: inline-flex; align-items: center; min-height: 44px; padding: .45rem .85rem; border: 1px solid var(--section-edge); border-radius: 999px; color: var(--section-ink); font-weight: 500; font-size: .9rem; }
+.portfolio-section-chip[aria-current="page"] { border-color: var(--section-accent); background: #fff6e8; font-weight: 700; }
+a.portfolio-section-chip:hover { border-color: var(--section-ink); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(.9rem, 2vw, 1.5rem); align-items: stretch; }
 .portfolio-card { display: flex; flex-direction: column; align-items: flex-start; gap: .85rem; background: #fff; padding: clamp(1rem, 2.8vw, 1.55rem); border: 1px solid var(--section-edge); border-top: 5px solid var(--section-accent); border-radius: 10px; min-width: 0; box-shadow: 0 5px 12px #0002; overflow-wrap: anywhere; }
 .portfolio-card h3, .portfolio-card h2 { font-size: clamp(1.2rem, 2.2vw, 1.55rem); line-height: 1.2; }

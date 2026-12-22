@@ -6,4 +6,4 @@ In src/PortfolioProjects.jsx, add a verified link to the project’s actions as 
 
 Only add photography that Samay is authorized to publish. Retain the credit or license required for team work, photographs, project images, and third-party assets. The footer is a notice for original content, not a registration claim.
 
-Each category and project has its own address. The Projects index shows only section links; cards appear only inside the selected category, and videos load only in their project pages. Old /projects#... links still work for the animated homepage.
+Each category and project has its own address. The Projects entry redirects to Embedded by default; no collapsed or empty category index is shown. Each section has a plain heading, its own cards, and direct section-switching links below the cards. Videos load only in their project pages. Old /projects#... links still work for the animated homepage.
