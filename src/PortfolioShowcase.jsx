@@ -6,7 +6,7 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
-  helpr: [still('helpr-citation.svg', 'Citation preview · not the manuscript')],
+  helpr: [still('helpr-research.jpeg', 'Research figures 2–3 · input scene and detection results')],
   'arduino-smart-home': [
     clip('/demos/arduino-smart-home-demo.mp4', 'arduino-21.webp', 'Hardware demo'),
     still('arduino-21.webp', 'Completed Arduino prototype'),
