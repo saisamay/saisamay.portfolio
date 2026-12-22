@@ -42,7 +42,6 @@ const sections = [
   { id: 'experience-page', title: 'Experience', entries: [
     { name: 'AI Intern · FlyRank AI', description: 'Machine learning internship.' },
   ] },
-  { id: 'photography-page', title: 'Photography', entries: [] },
   { id: 'publications-page', title: 'Publications', entries: [
     { name: 'HELPR', description: 'Helmet Enforcement and License Plate Reconnaissance. ICMCSI 2026, pp. 672–677.', actions: [['Read paper', 'https://doi.org/10.1109/ICMCSI67283.2026.11412521']] },
   ] },
@@ -51,7 +50,7 @@ const sections = [
 
 const slugs = {
   'embedded-page': 'embedded', 'programming-page': 'development', 'engineering-page': 'engineering',
-  'design-page': 'designs', 'experience-page': 'experience', 'photography-page': 'photography',
+  'design-page': 'designs', 'experience-page': 'experience',
   'publications-page': 'publications',
 };
 const itemSlugs = {
@@ -89,7 +88,7 @@ function ProjectContent({ item }) {
 }
 
 // The project feed is intentionally flat. Category paths still resolve old links.
-const isProjectSection = section => section && !['experience-page', 'photography-page', 'publications-page'].includes(section.id);
+const isProjectSection = section => section && !['experience-page', 'publications-page'].includes(section.id);
 const projectEntries = sections.filter(isProjectSection).flatMap(section =>
   section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
 const projectHash = slug => '#project-' + slug;
@@ -103,50 +102,6 @@ function ProjectCard({ section, item, publication = false, heading: Heading = 'h
       ? <a className="portfolio-button" href={action[1]}>{action[0]}<span aria-hidden="true">→</span></a>
       : <Link className="portfolio-button" to={action[1]}>{action[0]}<span aria-hidden="true">→</span></Link>)}
   </article>;
-}
-
-function ProjectOverview() {
-  const openingRef = useRef(null);
-  const touchStart = useRef(null);
-  const navigate = useNavigate();
-  const first = projectEntries[0];
-  const target = '/projects' + projectHash(first.slug);
-
-  useEffect(() => {
-    const region = openingRef.current;
-    if (!region) return;
-    const onWheel = event => {
-      if (event.ctrlKey || event.deltaY <= 8 || Math.abs(event.deltaX) > event.deltaY) return;
-      event.preventDefault();
-      navigate(target, { replace: true, preventScrollReset: true });
-    };
-    region.addEventListener('wheel', onWheel, { passive: false });
-    return () => region.removeEventListener('wheel', onWheel);
-  }, [navigate, target]);
-
-  return <main className="portfolio-page">
-    <PortfolioHeader title="My Projects" description="Selected work in software, applied AI, and interaction design." />
-    <div className="portfolio-content">
-      <div className="portfolio-project-opening" ref={openingRef} tabIndex={0} role="region" aria-label="Project overview, scroll down to explore"
-        onTouchStart={event => { touchStart.current = event.touches[0]?.clientY ?? null; }}
-        onTouchEnd={event => {
-          if (touchStart.current != null && touchStart.current - (event.changedTouches[0]?.clientY ?? touchStart.current) > 42) navigate(target, { replace: true, preventScrollReset: true });
-          touchStart.current = null;
-        }}
-        onKeyDown={event => {
-          if (event.target !== event.currentTarget || !['ArrowDown', 'PageDown', ' '].includes(event.key)) return;
-          event.preventDefault(); navigate(target, { replace: true, preventScrollReset: true });
-        }}>
-        <div className="portfolio-project-slide-content">
-          <ProjectCard section={first.section} item={first.item} heading="h2" />
-        </div>
-      </div>
-      <div className="portfolio-project-feed-footer">
-        <Link className="portfolio-explore" to={target} replace>Scroll to explore projects ↓</Link>
-        <Link className="portfolio-back" to="/projects/photography">Photography</Link>
-      </div>
-    </div>
-  </main>;
 }
 
 function ProjectFeed({ initialSection, requestedSlug }) {
@@ -216,7 +171,6 @@ function ProjectFeed({ initialSection, requestedSlug }) {
       </div>
       <div className="portfolio-project-feed-footer">
         <span aria-hidden="true">{index + 1} / {projectEntries.length} · Scroll between projects ↕</span>
-        <div className="portfolio-project-footer-links"><Link className="portfolio-back" to="/projects" replace>Overview</Link><Link className="portfolio-back" to="/projects/photography">Photography</Link></div>
       </div>
     </div>
   </main>;
@@ -246,19 +200,16 @@ export default function PortfolioProjects({ publications = false }) {
 
   if (!publications && (!section || isProjectSection(section))) {
     const requestedSlug = hash.startsWith('#project-') ? hash.slice('#project-'.length) : undefined;
-    if (!section && !requestedSlug) return <ProjectOverview />;
     return <ProjectFeed initialSection={section?.id} requestedSlug={requestedSlug} />;
   }
 
-  // Experience, Photography and Publications remain independent portfolio pages.
+  // Experience and Publications remain independent portfolio pages.
   return <main className="portfolio-page">
     <PortfolioHeader title={section.title} description={publications ? 'Research and technical writing.' : undefined} />
     <div className="portfolio-content">
       <div className="portfolio-grid">
         {section.entries.map(entry => <ProjectCard key={entry.name} section={section} item={entry} publication={publications} />)}
-        {!section.entries.length && <p>Selected photographs will be added here.</p>}
       </div>
-      {section.id === 'photography-page' && <Link className="portfolio-back" to="/projects">← Back to Projects</Link>}
     </div>
   </main>;
 }
