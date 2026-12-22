@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
+import PortfolioShowcase from './PortfolioShowcase';
 
 const sections = [
   { id: 'embedded-page', title: 'Embedded', entries: [
@@ -104,6 +105,50 @@ function ProjectCard({ section, item, publication = false, heading: Heading = 'h
   </article>;
 }
 
+function ProjectOverview() {
+  const openingRef = useRef(null);
+  const touchStart = useRef(null);
+  const navigate = useNavigate();
+  const first = projectEntries[0];
+  const target = '/projects' + projectHash(first.slug);
+
+  useEffect(() => {
+    const region = openingRef.current;
+    if (!region) return;
+    const onWheel = event => {
+      if (event.ctrlKey || event.deltaY <= 8 || Math.abs(event.deltaX) > event.deltaY) return;
+      event.preventDefault();
+      navigate(target, { replace: true, preventScrollReset: true });
+    };
+    region.addEventListener('wheel', onWheel, { passive: false });
+    return () => region.removeEventListener('wheel', onWheel);
+  }, [navigate, target]);
+
+  return <main className="portfolio-page">
+    <PortfolioHeader title="My Projects" description="Selected work in software, applied AI, and interaction design." />
+    <div className="portfolio-content">
+      <div className="portfolio-project-opening" ref={openingRef} tabIndex={0} role="region" aria-label="Project overview, scroll down to explore"
+        onTouchStart={event => { touchStart.current = event.touches[0]?.clientY ?? null; }}
+        onTouchEnd={event => {
+          if (touchStart.current != null && touchStart.current - (event.changedTouches[0]?.clientY ?? touchStart.current) > 42) navigate(target, { replace: true, preventScrollReset: true });
+          touchStart.current = null;
+        }}
+        onKeyDown={event => {
+          if (event.target !== event.currentTarget || !['ArrowDown', 'PageDown', ' '].includes(event.key)) return;
+          event.preventDefault(); navigate(target, { replace: true, preventScrollReset: true });
+        }}>
+        <div className="portfolio-project-slide-content">
+          <ProjectCard section={first.section} item={first.item} heading="h2" />
+        </div>
+      </div>
+      <div className="portfolio-project-feed-footer">
+        <Link className="portfolio-explore" to={target} replace>Scroll to explore projects ↓</Link>
+        <Link className="portfolio-back" to="/projects/photography">Photography</Link>
+      </div>
+    </div>
+  </main>;
+}
+
 function ProjectFeed({ initialSection, requestedSlug }) {
   const regionRef = useRef(null);
   const initialIndex = Math.max(0, projectEntries.findIndex(entry => requestedSlug
@@ -165,13 +210,13 @@ function ProjectFeed({ initialSection, requestedSlug }) {
         aria-label="Projects, scroll to move between projects" onScroll={onScroll}>
         {projectEntries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>
           <div className="portfolio-project-slide-content">
-            <ProjectCard section={section} item={item} heading="h2" />
+            <PortfolioShowcase item={item} slug={slug} detailPath={pathOf(section) + '/' + slug} active={projectEntries[index]?.slug === slug} />
           </div>
         </section>)}
       </div>
       <div className="portfolio-project-feed-footer">
         <span aria-hidden="true">{index + 1} / {projectEntries.length} · Scroll between projects ↕</span>
-        <Link className="portfolio-back" to="/projects/photography">Photography</Link>
+        <div className="portfolio-project-footer-links"><Link className="portfolio-back" to="/projects" replace>Overview</Link><Link className="portfolio-back" to="/projects/photography">Photography</Link></div>
       </div>
     </div>
   </main>;
@@ -201,6 +246,7 @@ export default function PortfolioProjects({ publications = false }) {
 
   if (!publications && (!section || isProjectSection(section))) {
     const requestedSlug = hash.startsWith('#project-') ? hash.slice('#project-'.length) : undefined;
+    if (!section && !requestedSlug) return <ProjectOverview />;
     return <ProjectFeed initialSection={section?.id} requestedSlug={requestedSlug} />;
   }
 

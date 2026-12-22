@@ -7,3 +7,14 @@ In src/PortfolioProjects.jsx, add a verified link to the project’s actions as 
 Only add photography that Samay is authorized to publish. Retain the credit or license required for team work, photographs, project images, and third-party assets. The footer is a notice for original content, not a registration claim.
 
 Projects is one flat scroll-snap feed, with one complete card per scroll. Old category paths jump to the first related project; detail paths and legacy homepage links remain valid. Experience, Photography and Publications remain independent portfolio pages. The feed uses a project hash to preserve the active project in browser history. Videos load only on detail pages. The approved About page is locked; do not change its presentation without a new request.
+
+
+## Project showcase media
+
+The existing Projects opening card is retained. A downward scroll, swipe or Explore link opens the larger showcase. Each project then snaps into place. The media gallery has native dialog expansion, previous/next controls and keyboard dismissal; the video elements use posters and do not autoplay. Media files are optimized WebP captures, not invented gameplay or stock photos:
+- Arduino: frames from the supplied hardware demo; the original same-site MP4 remains.
+- K.I.R.O. and its design: frames from the public repository's browser walkthrough (not the public connected APK).
+- JODY: public regression screenshots of the landing and dashboard; signed-in screens use fictional test data.
+- Beyond Words: screenshot of the actual public frontend rendered locally with its original styling, without invoking a voice session or claiming live backend availability.
+
+Experience, Publications, and Photography remain independent. The approved About source and styles are unchanged.
