@@ -6,6 +6,7 @@ const roles = [
     company: 'Vervilo / Woofback',
     role: 'SEO Sales',
     status: 'Current',
+    period: 'December 2026 – Present',
     description: 'Working in SEO sales, connecting businesses with search engine optimization services and supporting client acquisition.',
     areas: ['Sales', 'SEO'],
   },
@@ -14,6 +15,7 @@ const roles = [
     company: 'FlyRank AI',
     role: 'AI Intern',
     status: 'Internship',
+    period: 'June – August 2026',
     description: 'Machine learning internship focused on applied AI and building practical experience in the field.',
     areas: ['AI', 'Machine Learning'],
   },
@@ -65,7 +67,7 @@ export default function PortfolioExperience({ header }) {
           <ol>
             {roles.map((role, index) => <li key={role.id} data-active={active === index}>
               <button type="button" aria-current={active === index ? 'step' : undefined} onClick={() => select(index)}>
-                <span className="portfolio-career-status">{role.status}</span>
+                <span className="portfolio-career-status">{role.period}</span>
                 <strong>{role.company}</strong>
                 <span className="portfolio-career-role">{role.role}</span>
               </button>
@@ -76,7 +78,7 @@ export default function PortfolioExperience({ header }) {
           <div className="portfolio-experience-track" ref={trackRef} role="region" aria-label="Experience, scroll between roles" tabIndex={0} onScroll={onScroll}>
             {roles.map((role, index) => <section className="portfolio-experience-slide" key={role.id}>
               <article className="portfolio-card portfolio-experience-panel" data-active={active === index}>
-                <div className="portfolio-experience-status" data-current={role.status === 'Current'}>{role.status}</div>
+                <div className="portfolio-experience-status" data-current={role.status === 'Current'}>{role.period}</div>
                 <h2>{role.role}</h2>
                 <h3>{role.company}</h3>
                 <p>{role.description}</p>
