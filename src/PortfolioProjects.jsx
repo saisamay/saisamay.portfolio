@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { Link, Navigate, useLocation, useParams } from 'react-router-dom';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 
 const sections = [
   { id: 'embedded-page', title: 'Embedded', entries: [
@@ -87,6 +87,96 @@ function ProjectContent({ item }) {
   </article>;
 }
 
+// The project feed is intentionally flat. Category paths still resolve old links.
+const isProjectSection = section => section && !['experience-page', 'photography-page', 'publications-page'].includes(section.id);
+const projectEntries = sections.filter(isProjectSection).flatMap(section =>
+  section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
+const projectHash = slug => '#project-' + slug;
+
+function ProjectCard({ section, item, publication = false, heading: Heading = 'h3' }) {
+  const action = publication ? item.actions?.[0] : ['View ' + item.name, pathOf(section) + '/' + itemSlugs[item.name]];
+  return <article className="portfolio-card">
+    <Heading>{item.name}</Heading>
+    <p>{item.description}</p>
+    {action && (publication
+      ? <a className="portfolio-button" href={action[1]}>{action[0]}<span aria-hidden="true">→</span></a>
+      : <Link className="portfolio-button" to={action[1]}>{action[0]}<span aria-hidden="true">→</span></Link>)}
+  </article>;
+}
+
+function ProjectFeed({ initialSection, requestedSlug }) {
+  const regionRef = useRef(null);
+  const initialIndex = Math.max(0, projectEntries.findIndex(entry => requestedSlug
+    ? entry.slug === requestedSlug : entry.section.id === initialSection));
+  const indexRef = useRef(initialIndex);
+  const [index, setIndex] = useState(initialIndex);
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useLayoutEffect(() => {
+    const region = regionRef.current;
+    if (!region) return;
+    const content = Array.from(region.querySelectorAll('.portfolio-project-slide-content'));
+    const fit = () => {
+      if (!content.length) return;
+      const height = Math.ceil(Math.max(...content.map(node => node.getBoundingClientRect().height))) + 2;
+      const next = Math.max(200, height) + 'px';
+      if (region.style.getPropertyValue('--project-panel-height') === next) return;
+      region.style.setProperty('--project-panel-height', next);
+      const target = region.children[indexRef.current];
+      if (target) region.scrollTop = target.offsetTop;
+    };
+    fit();
+    const observer = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(fit);
+    content.forEach(node => observer?.observe(node));
+    window.addEventListener('resize', fit);
+    return () => { observer?.disconnect(); window.removeEventListener('resize', fit); };
+  }, []);
+
+  useLayoutEffect(() => {
+    const region = regionRef.current;
+    if (!region) return;
+    const target = region.children[initialIndex];
+    indexRef.current = initialIndex;
+    setIndex(initialIndex);
+    if (target && Math.abs(region.scrollTop - target.offsetTop) > 1) region.scrollTop = target.offsetTop;
+  }, [initialIndex, location.key]);
+
+  const onScroll = event => {
+    const region = event.currentTarget;
+    let nearest = 0;
+    let distance = Infinity;
+    Array.from(region.children).forEach((slide, i) => {
+      const delta = Math.abs(slide.offsetTop - region.scrollTop);
+      if (delta < distance) { nearest = i; distance = delta; }
+    });
+    if (indexRef.current !== nearest) { indexRef.current = nearest; setIndex(nearest); }
+    // Update the address only once a card has landed, so browser Back restores it.
+    if (distance <= 1 && projectEntries[nearest]) {
+      const hash = projectHash(projectEntries[nearest].slug);
+      if (location.hash !== hash) navigate({ pathname: location.pathname, search: location.search, hash }, { replace: true, preventScrollReset: true });
+    }
+  };
+
+  return <main className="portfolio-page">
+    <PortfolioHeader title="My Projects" description="Selected work in software, applied AI, and interaction design." />
+    <div className="portfolio-content">
+      <div className="portfolio-project-feed" ref={regionRef} role="region" tabIndex={0}
+        aria-label="Projects, scroll to move between projects" onScroll={onScroll}>
+        {projectEntries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>
+          <div className="portfolio-project-slide-content">
+            <ProjectCard section={section} item={item} heading="h2" />
+          </div>
+        </section>)}
+      </div>
+      <div className="portfolio-project-feed-footer">
+        <span aria-hidden="true">{index + 1} / {projectEntries.length} · Scroll between projects ↕</span>
+        <Link className="portfolio-back" to="/projects/photography">Photography</Link>
+      </div>
+    </div>
+  </main>;
+}
+
 export default function PortfolioProjects({ publications = false }) {
   const { hash } = useLocation();
   const { sectionSlug, itemSlug } = useParams();
@@ -97,40 +187,32 @@ export default function PortfolioProjects({ publications = false }) {
     if (legacy) return <Navigate replace to={pathOf(legacy)} />;
   }
   if (sectionSlug === 'publications') return <Navigate replace to="/publications" />;
-  if (!section) return <Navigate replace to="/projects/embedded" />;
+  if (sectionSlug && !section) return <Navigate replace to="/projects" />;
   const item = itemSlug && section?.entries.find(entry => itemSlugs[entry.name] === itemSlug);
-  if (itemSlug && !item) return <Navigate replace to={pathOf(section)} />;
+  if (itemSlug && !item) return <Navigate replace to={section ? pathOf(section) : '/projects'} />;
 
   if (item) return <main className="portfolio-page">
     <PortfolioHeader title={item.name} description={section.title} />
     <div className="portfolio-content">
-      <Link className="portfolio-back" to={pathOf(section)}>← Back to {section.title}</Link>
+      <Link className="portfolio-back" to={isProjectSection(section) ? '/projects' + projectHash(itemSlugs[item.name]) : pathOf(section)}>← Back to {isProjectSection(section) ? 'Projects' : section.title}</Link>
       <ProjectContent item={item} />
     </div>
   </main>;
 
+  if (!publications && (!section || isProjectSection(section))) {
+    const requestedSlug = hash.startsWith('#project-') ? hash.slice('#project-'.length) : undefined;
+    return <ProjectFeed initialSection={section?.id} requestedSlug={requestedSlug} />;
+  }
+
+  // Experience, Photography and Publications remain independent portfolio pages.
   return <main className="portfolio-page">
-    <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
+    <PortfolioHeader title={section.title} description={publications ? 'Research and technical writing.' : undefined} />
     <div className="portfolio-content">
-      {!publications && <h2 className="portfolio-section-title">{section.title}</h2>}
-        <div className="portfolio-grid">
-          {section.entries.map(entry => {
-            const action = publications ? entry.actions?.[0] : ['View ' + entry.name, pathOf(section) + '/' + itemSlugs[entry.name]];
-            return <article className="portfolio-card" key={entry.name}>
-              <h3>{entry.name}</h3>
-              <p>{entry.description}</p>
-              {action && (publications
-                ? <a className="portfolio-button" href={action[1]}>{action[0]}<span aria-hidden="true">→</span></a>
-                : <Link className="portfolio-button" to={action[1]}>{action[0]}<span aria-hidden="true">→</span></Link>)}
-            </article>;
-          })}
-          {!section.entries.length && <p>Selected photographs will be added here.</p>}
-        </div>
-      {!publications && <nav className="portfolio-section-nav" aria-label="Project sections">
-        {sections.filter(entry => entry.id !== 'publications-page').map(entry => entry.id === section.id
-          ? <span key={entry.id} className="portfolio-section-chip" aria-current="page">{entry.title}</span>
-          : <Link key={entry.id} className="portfolio-section-chip" to={pathOf(entry)}>{entry.title}</Link>)}
-      </nav>}
+      <div className="portfolio-grid">
+        {section.entries.map(entry => <ProjectCard key={entry.name} section={section} item={entry} publication={publications} />)}
+        {!section.entries.length && <p>Selected photographs will be added here.</p>}
+      </div>
+      {section.id === 'photography-page' && <Link className="portfolio-back" to="/projects">← Back to Projects</Link>}
     </div>
   </main>;
 }

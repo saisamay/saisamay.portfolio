@@ -2216,3 +2216,16 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
   .portfolio-about-copy { flex: 0 1 auto; }
   .portfolio-about-scroll { overscroll-behavior-y: auto; }
 }
+
+/* Projects is a single native scroll-snap feed, one card per viewport. */
+.portfolio-project-feed { position: relative; block-size: var(--project-panel-height, 22rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; -ms-overflow-style: none; }
+.portfolio-project-feed::-webkit-scrollbar { display: none; width: 0; }
+.portfolio-project-feed:focus-visible { outline: 2px solid var(--section-accent); outline-offset: 4px; border-radius: 4px; }
+.portfolio-project-slide { min-block-size: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.portfolio-project-slide-content { display: flow-root; width: min(100%, 740px); margin-inline: auto; padding: .35rem .65rem 1rem; }
+.portfolio-project-feed-footer { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .65rem; padding-top: 1rem; color: #555; font-size: .85rem; }
+.portfolio-project-feed-footer .portfolio-back { margin: 0; }
+@media (max-width: 650px) {
+  .portfolio-project-feed { overscroll-behavior-y: auto; }
+  .portfolio-project-slide-content { padding-inline: .25rem; }
+}

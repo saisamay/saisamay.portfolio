@@ -6,4 +6,4 @@ In src/PortfolioProjects.jsx, add a verified link to the project’s actions as 
 
 Only add photography that Samay is authorized to publish. Retain the credit or license required for team work, photographs, project images, and third-party assets. The footer is a notice for original content, not a registration claim.
 
-Each category and project has its own address. The Projects entry redirects to Embedded by default; no collapsed or empty category index is shown. Each section has a plain heading, its own cards, and direct section-switching links below the cards. Videos load only in their project pages. Old /projects#... links still work for the animated homepage.
+Projects is one flat scroll-snap feed, with one complete card per scroll. Old category paths jump to the first related project; detail paths and legacy homepage links remain valid. Experience, Photography and Publications remain independent portfolio pages. The feed uses a project hash to preserve the active project in browser history. Videos load only on detail pages. The approved About page is locked; do not change its presentation without a new request.
