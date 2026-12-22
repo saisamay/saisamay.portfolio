@@ -25,3 +25,6 @@ Publications uses the same responsive showcase as Projects, with full source lin
 
 ## Experience timeline
 The Experience page is a two-part timeline: selectable role milestones and one scroll-snap role card at a time. Samay identified Vervilo / Woofback as his current SEO sales role (December 2026–present) and FlyRank AI as an AI internship (June–August 2026). Exact days and individual achievements are intentionally omitted. No proof or certificate sections are displayed; old experience detail URLs redirect to the timeline.
+
+## Homepage role navigation
+The original typewriter, scrolling, drag-and-drop and waving character remain. Clicking or dropping a role opens a short preview using actual project media; each preview points to the existing project or publication rather than creating duplicates. Engineer opens Arduino; Developer covers K.I.R.O., JODY and Beyond Words; Designer shows K.I.R.O.'s implemented UI and the portfolio itself (Figma source links can be added once authorized and verified); Researcher opens HELPR. The design preview for this portfolio is an actual rendered homepage capture, with its own entry in the flat project feed.

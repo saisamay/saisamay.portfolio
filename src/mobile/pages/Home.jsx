@@ -1,20 +1,14 @@
 import { useEffect, useState, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
+import HomeRolePreview, { HOME_ROLES } from '../../HomeRolePreview';
 
 const initialText = "Hi! I'm";
 const typingSpeed = 100;
 const wordDelay = 150;
 const vowelRegex = /^[aeiouAEIOU]$/;
 
-const redirects = {
-      "Engineer": "/projects#engineering-page",
-      "Designer": "/projects#design-page",
-      "Researcher": "/projects#publications-page",
-      "Developer": "/projects#programming-page"
-    };
+const categories = Object.keys(HOME_ROLES);
 
 const Home = () => {
-  const navigate = useNavigate();
   const [typedText, setTypedText] = useState('');
   const [animationsComplete, setAnimationsComplete] = useState(false);
   const [scrolled, setScrolled] = useState(false);
@@ -94,16 +88,9 @@ const Home = () => {
   const handleDrop = (e) => {
     e.preventDefault();
     const id = e.dataTransfer.getData("text/plain");
+    if (!Object.hasOwn(HOME_ROLES, id)) return;
     setDropZoneItem(id);
-    
-    // Redirect based on category
-
-    
-    if (redirects[id]) {
-      setTimeout(() => {
-        navigate(redirects[id]);
-      }, 500);
-    }
+    setDraggedItem(null);
   };
 
   // Determine article
@@ -118,7 +105,6 @@ const Home = () => {
   };
 
   
-  const categories = ["Engineer", "Designer", "Researcher", "Developer"];
 
   return (
     <main>
@@ -135,7 +121,7 @@ const Home = () => {
           >
             {!dropZoneItem && <span className="placeholder-text">{draggedItem || "[Drop Here]"}</span>}
             {dropZoneItem && (
-              <span id={dropZoneItem} className="draggable-item" draggable="true">
+              <span className="draggable-item">
                 <span className="bracket" aria-hidden="true">[</span>{dropZoneItem}<span className="bracket" aria-hidden="true">]</span>
               </span>
             )}
@@ -188,7 +174,7 @@ const Home = () => {
       <div 
         className={`categorySelect ${scrolled ? 'scrolled' : ''}`} 
         role="group" 
-        aria-label="Drag and drop job roles" 
+        aria-label="Choose a role: drag it into the greeting or tap it to preview"
         id="role-instructions"
         onDragOver={handleDragOver}
         onDrop={(e) => {
@@ -197,22 +183,21 @@ const Home = () => {
         }}
       >
         {categories.map(cat => (
-          cat !== dropZoneItem && (
             <button 
               key={cat}
               id={cat} 
               className="draggable-item" 
-              draggable="true" type="button" onClick={() => navigate(redirects[cat])}
+              draggable="true" type="button" aria-haspopup="dialog" onClick={() => setDropZoneItem(cat)}
               onDragStart={(e) => handleDragStart(e, cat)}
               onDragEnd={() => setDraggedItem(null)}
               style={{ opacity: draggedItem === cat ? 0.5 : 1 }}
             >
               <span className="bracket" aria-hidden="true">[</span>{cat}<span className="bracket" aria-hidden="true">]</span>
             </button>
-          )
         ))}
       </div>
 
+      <HomeRolePreview role={dropZoneItem} onClose={() => setDropZoneItem(null)} />
       <section className="temp-section"></section>
     </main>
   );

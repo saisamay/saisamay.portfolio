@@ -1,29 +1,15 @@
 import { useEffect, useRef, useState } from 'react';
-import { useNavigate } from 'react-router-dom';
+import HomeRolePreview, { HOME_ROLES } from '../../HomeRolePreview';
 
 const initialText = "Hi! I'm";
 const typingSpeed = 100;
 const wordDelay = 150;
 
-const categories = [
-  'Engineer',
-  'Designer',
-  'Researcher',
-  'Developer',
-];
-
-const redirects = {
-  Engineer: '/projects#engineering-page',
-  Designer: '/projects#design-page',
-  Researcher: '/projects#publications-page',
-  Developer: '/projects#programming-page',
-};
+const categories = Object.keys(HOME_ROLES);
 
 const vowelRegex = /^[aeiouAEIOU]$/;
 
 const Home = () => {
-  const navigate = useNavigate();
-
   const [typedText, setTypedText] = useState('');
   const [animationsComplete, setAnimationsComplete] = useState(false);
   const [samayVisible, setSamayVisible] = useState(false);
@@ -148,16 +134,13 @@ const Home = () => {
 
     const role = event.dataTransfer.getData('text/plain');
 
-    if (!role || !redirects[role]) {
+    if (!role || !Object.hasOwn(HOME_ROLES, role)) {
       return;
     }
 
     setDropZoneItem(role);
     setDraggedItem(null);
 
-    setTimeout(() => {
-      navigate(redirects[role]);
-    }, 500);
   };
 
   /* ==================== GREETING ==================== */
@@ -233,7 +216,6 @@ const Home = () => {
 
                 {dropZoneItem && (
                   <span
-                    id={dropZoneItem}
                     className="draggable-item"
                     draggable="true"
                     onDragStart={(event) =>
@@ -287,7 +269,7 @@ const Home = () => {
           <div
             className={`categorySelect ${scrolled ? 'scrolled' : ''}`}
             role="group"
-            aria-label="Drag and drop job roles"
+            aria-label="Choose a role: drag it into the greeting or click it to preview"
             id="role-instructions"
             onDragOver={handleDragOver}
             onDrop={(event) => {
@@ -296,16 +278,12 @@ const Home = () => {
             }}
           >
             {categories.map((role) => {
-              if (role === dropZoneItem) {
-                return null;
-              }
-
               return (
                 <button
                   key={role}
                   id={role}
                   className="draggable-item"
-                  draggable="true" type="button" onClick={() => navigate(redirects[role])}
+                  draggable="true" type="button" aria-haspopup="dialog" onClick={() => setDropZoneItem(role)}
                   onDragStart={(event) =>
                     handleDragStart(event, role)
                   }
@@ -402,6 +380,7 @@ const Home = () => {
         <span>n</span>
       </div>
 
+      <HomeRolePreview role={dropZoneItem} onClose={() => setDropZoneItem(null)} />
       <section className="temp-section"></section>
 
     </main>

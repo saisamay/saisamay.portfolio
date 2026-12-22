@@ -26,6 +26,9 @@ const projectMedia = {
   'beyond-words': [
     still('beyond-studio.webp', 'Voice studio · local interface capture'),
   ],
+  'interactive-portfolio': [
+    still('portfolio-home.webp', 'Interactive role-selection homepage'),
+  ],
   'kiro-interaction-design': [
     still('kiro-2.webp', 'Game-first feed'),
     still('kiro-10.webp', 'Creator profile'),

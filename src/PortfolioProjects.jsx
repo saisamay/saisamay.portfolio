@@ -39,6 +39,7 @@ const sections = [
   ] },
   { id: 'design-page', title: 'Designs', entries: [
     { name: 'K.I.R.O. interaction design', description: 'A game-first feed, a shared full-screen player, and a creation flow that takes an idea from prompt to playable game.' },
+    { name: 'Interactive Portfolio', description: 'An interactive personal website built around a playful drag-and-drop introduction, a clean monochrome and amber visual language, scroll-snap showcases, and responsive layouts.', actions: [['Visit the homepage', '/'], ['View source', 'https://github.com/saisamay/saisamay.portfolio']] },
   ] },
   { id: 'experience-page', title: 'Experience', entries: [] },
   { id: 'publications-page', title: 'Publications', entries: [
@@ -61,7 +62,7 @@ const slugs = {
 const itemSlugs = {
   'K.I.R.O.': 'kiro', JODY: 'jody', 'Beyond Words': 'beyond-words',
   'Arduino Smart Home Monitoring & Alerts': 'arduino-smart-home',
-  'K.I.R.O. interaction design': 'kiro-interaction-design', HELPR: 'helpr',
+  'K.I.R.O. interaction design': 'kiro-interaction-design', 'Interactive Portfolio': 'interactive-portfolio', HELPR: 'helpr',
 };
 const pathOf = section => section.id === 'publications-page' ? '/publications' : '/projects/' + slugs[section.id];
 
