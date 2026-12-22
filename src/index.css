@@ -2203,15 +2203,16 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
 /* Keep the portrait and résumé in place while the biography scrolls. */
 .portfolio-about img { flex: 0 0 auto; }
 .portfolio-about-copy { flex: 1 1 0; min-width: 0; width: 100%; }
-.portfolio-about-scroll { max-width: 100%; block-size: clamp(11rem, 24vh, 13rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scrollbar-width: none; -ms-overflow-style: none; }
+.portfolio-about-scroll { max-width: 100%; block-size: var(--about-panel-height, 13rem); overflow-y: auto; overflow-x: hidden; overscroll-behavior-y: contain; scroll-snap-type: y mandatory; scrollbar-width: none; -ms-overflow-style: none; }
 .portfolio-about-scroll::-webkit-scrollbar { display: none; width: 0; }
 .portfolio-about-scroll:focus-visible { outline: 2px solid var(--section-accent); outline-offset: 4px; border-radius: 3px; }
-.portfolio-about-scroll section + section { margin-top: 1.25rem; padding-top: .5rem; border-top: 1px solid var(--section-edge); }
+.portfolio-about-slide { min-block-size: 100%; scroll-snap-align: start; scroll-snap-stop: always; }
+.portfolio-about-slide-content { display: flow-root; padding-block: .125rem .5rem; }
 .portfolio-about-scroll p:last-child { margin-bottom: .5rem; }
 .portfolio-about-actions { display: flex; flex-wrap: wrap; gap: .65rem 1rem; align-items: center; justify-content: space-between; margin-top: .9rem; }
 .portfolio-about-scroll-hint { font-size: .8rem; color: #555; }
 @media (max-width: 650px) {
   .portfolio-about img { align-self: center; }
   .portfolio-about-copy { flex: 0 1 auto; }
-  .portfolio-about-scroll { block-size: clamp(12rem, 29vh, 15rem); overscroll-behavior-y: auto; }
+  .portfolio-about-scroll { overscroll-behavior-y: auto; }
 }
