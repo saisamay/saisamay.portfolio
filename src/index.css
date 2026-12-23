@@ -2510,3 +2510,9 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
     .mobile-home { --mobile-mascot-height: clamp(108px, calc(50svh - 118px), 315px); }
   }
 }
+
+/* Keep the mobile role stage stationary too; the footer scrolls above the
+   greeting instead of pulling it upward behind the fixed navigation bar. */
+@media (max-width: 768px) {
+  .mobile-home-stage { position: fixed; top: 64px; left: 0; z-index: var(--z-content); }
+}
