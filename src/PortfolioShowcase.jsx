@@ -50,7 +50,7 @@ const projectMedia = {
     still('jody-mobile.webp', 'Mobile dashboard · fictional test data'),
   ],
   'beyond-words': [
-    clip('/demos/beyond-words-saas-film.mp4', 'beyond-words-promo.webp', 'Beyond Words · product film with illustrative motion graphics'),
+    clip('/demos/beyond-words-saas-film.mp4', 'beyond-words-promo.webp', 'Beyond Words · voice-first launch film'),
     still('beyond-studio.webp', 'Voice studio · local interface capture'),
   ],
   'interactive-portfolio': [

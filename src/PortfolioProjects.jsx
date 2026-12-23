@@ -79,7 +79,7 @@ const sections = [
         ['View source', 'https://github.com/saisamay/Beyond_Words'],
         ['Speech emotion recognition module', 'https://github.com/saisamay/Beyond_Words-Speech-Emotion-Recognizer'],
       ],
-      credit: 'Product film combines an actual interface capture with illustrative motion graphics. Public frontend is reachable; a connected live voice turn has not been reverified. Emotion cues are estimates, not diagnoses.',
+      credit: 'Product film is a fully animated voice-first explainer with scripted example dialogue, not a recording of a live voice session. Public frontend is reachable; live voice has not been reverified. Emotion cues are estimates, not diagnoses.',
     },
   ] },
   { id: 'design-page', title: 'Designs', entries: [
