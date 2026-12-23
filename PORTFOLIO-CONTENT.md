@@ -36,3 +36,7 @@ In the requested order: Campus Companion, Req2TestAI, Hiver Chatbot, Coy Discove
 
 ## Req2TestAI product film
 Public site requested by Samay: https://req2-test-ai.vercel.app/ . Confirmed the upload interface, feature list, and source-defined results report. The original 54-second SaaS concept film has ElevenLabs narration, synthesized music, and clearly marked illustrative UI/sample data. It is linked and embedded rather than linking the repository. This does not independently establish live PDF processing performance.
+
+
+## Campus Companion media
+Samay supplied actual app screenshots. The original 53-second product film uses animated phone mockups, a new maroon/gold campaign style, ElevenLabs narration and synthesized music. The gallery uses the supplied classroom, timetable, faculty, events and login captures; personal identifiers and system status bars were removed. The video illustrates the app workflow, not a new live-connected acceptance test. Frontend source link only; backend credentials are under remediation.

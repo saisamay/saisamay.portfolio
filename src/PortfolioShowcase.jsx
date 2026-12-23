@@ -6,6 +6,14 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
+  'campus-companion': [
+    clip('/demos/campus-companion-product-film.mp4', 'campus-promo.webp', 'Campus Companion product film'),
+    still('campus-classrooms.webp', 'Schedule-based classroom status'),
+    still('campus-timetable.webp', 'Administrative timetable editor'),
+    still('campus-faculty.webp', 'Faculty dashboard · personal identifiers redacted'),
+    still('campus-events.webp', 'Campus events discovery'),
+    still('campus-login.webp', 'Sign-in screen'),
+  ],
   req2testai: [clip('/demos/req2testai-product-film.mp4', 'req2testai-promo.webp', 'Product film · illustrative workflow')],
   helpr: [still('helpr-research.jpeg', 'Research figures 2–3 · input scene and detection results')],
   'arduino-smart-home': [

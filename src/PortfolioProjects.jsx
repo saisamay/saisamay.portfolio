@@ -17,7 +17,12 @@ const sections = [
     {
       name: 'Campus Companion',
       description: 'Led a four-person team building a role-based Flutter campus app that brings timetables, available classrooms, faculty discovery, class updates and campus events into one place. The app uses Node.js, Express and MongoDB for its backend workflows.',
-      actions: [['View source', 'https://github.com/saisamay/Real-Time-Campus-Companion']],
+      demoVideo: { src: '/demos/campus-companion-product-film.mp4', poster: '/project-media/campus-promo.webp' },
+      actions: [
+        ['Watch product film', '/demos/campus-companion-product-film.mp4'],
+        ['View source', 'https://github.com/saisamay/Real-Time-Campus-Companion'],
+      ],
+      credit: 'Product film and gallery use actual app screenshots supplied by Samay, with personal identifiers redacted. Room availability is schedule-derived.'
     },
     {
       name: 'Req2TestAI',
