@@ -16,7 +16,7 @@ const sections = [
   { id: 'programming-page', title: 'Development', entries: [
     {
       name: 'Campus Companion',
-      description: 'A role-based Flutter campus management platform bringing timetables, classroom availability, faculty discovery, class updates, events, and notifications into one place for students and campus staff.',
+      description: 'Led a four-person team building a role-based Flutter campus app that brings timetables, available classrooms, faculty discovery, class updates and campus events into one place. The app uses Node.js, Express and MongoDB for its backend workflows.',
       actions: [['View source', 'https://github.com/saisamay/Real-Time-Campus-Companion']],
     },
     {
