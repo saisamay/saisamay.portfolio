@@ -39,4 +39,4 @@ Public site requested by Samay: https://req2-test-ai.vercel.app/ . Confirmed the
 
 
 ## Campus Companion media
-Samay supplied actual app screenshots. The original 53-second product film uses animated phone mockups, a new maroon/gold campaign style, ElevenLabs narration and synthesized music. The gallery uses the supplied classroom, timetable, faculty, events and login captures; personal identifiers and system status bars were removed. The video illustrates the app workflow, not a new live-connected acceptance test. Frontend source link only; backend credentials are under remediation.
+Samay supplied actual app screenshots. The revised 27.5-second product film uses animated phone mockups, kinetic type, alternating ivory and dark-violet gradients inspired by Samay's reference, a short ElevenLabs narration, and an original 120 BPM score. The gallery uses the supplied classroom, timetable, faculty, events and login captures; personal identifiers and system status bars were removed. The video illustrates the app workflow, not a new live-connected acceptance test. Frontend source link only; backend credentials are under remediation.
