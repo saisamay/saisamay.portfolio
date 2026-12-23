@@ -36,13 +36,15 @@ const sections = [
     },
     {
       name: 'Hiver Chatbot',
-      description: 'An AI customer-support prototype built for Hiver. It combines intent recognition, retrieval-grounded responses and trust-aware escalation, with an emotion-aware conversational experience and talking-agent concept. The linked repository demonstrates the offline support pipeline.',
+      description: 'Built for a Hiver hiring assignment, this AI support research prototype classifies customer intent, retrieves relevant playbooks, checks safety and capability, and routes requests to automated handling, deeper analysis or human escalation. Emotion-aware chat and a talking-agent concept extend the design.',
       actions: [['View support-agent source', 'https://github.com/saisamay/Hive-Chatbot']],
+      credit: 'Offline research prototype using fictional demo queries. No live Hiver, Amazon account or CRM actions. The emotion and voice concept is not demonstrated by the linked offline repository.',
     },
     {
       name: 'Coy Discover',
-      description: 'A full-stack take-home prototype for mutual-match discovery. Swipe through fictional profiles, reveal a match only after reciprocal likes, and persist decisions in SQLite with transactional duplicate protection.',
+      description: 'A full-stack discovery prototype built for Coy’s take-home assignment with Next.js and SQLite. Browse 30 fictional profiles, swipe to like or pass, and reveal matches only when both users like each other. Transactional persistence prevents duplicate decisions and preserves matches after reload.',
       actions: [['View source', 'https://github.com/saisamay/coy-discover']],
+      credit: 'Standalone hiring exercise; all names, bios and portraits are fictional demo data.',
     },
     {
       name: 'K.I.R.O.',

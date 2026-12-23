@@ -6,6 +6,17 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
+  'hiver-chatbot': [
+    still('hiver-overview.webp', 'Original local support-agent UI · offline research prototype'),
+    still('hiver-intent.webp', 'Fictional support query · intent and evidence routing'),
+    still('hiver-escalation.webp', 'Explicit request for human support · escalation decision'),
+  ],
+  'coy-discover': [
+    still('coy-desktop.webp', 'Desktop discovery · fictional profile'),
+    still('coy-discover.webp', 'Mobile swipe discovery · fictional profile'),
+    still('coy-mutual-match.webp', 'Mutual like reveals a match · fictional profile'),
+    still('coy-matches.webp', 'Matches persist after reload · fictional profile'),
+  ],
   'campus-companion': [
     clip('/demos/campus-companion-product-film.mp4', 'campus-promo.webp', 'Campus Companion product film'),
     still('campus-classrooms.webp', 'Schedule-based classroom status'),
@@ -112,8 +123,8 @@ function MediaGallery({ slug, name, active }) {
 const mobileSummaries = {
   'campus-companion': 'A Flutter campus hub for timetables, classrooms, faculty, events and real-time updates.',
   req2testai: 'Upload a software requirements PDF to generate structured AI-assisted test cases.',
-  'hiver-chatbot': 'A Hiver support-agent prototype with grounded AI responses, trust routing and an emotion-aware talking-agent concept.',
-  'coy-discover': 'Swipe through demo profiles and discover reciprocal matches, backed by persistent SQLite state.',
+  'hiver-chatbot': 'An offline Hiver assignment prototype for grounded support, intent detection and trust-aware escalation, with a talking-agent concept.',
+  'coy-discover': 'Next.js and SQLite prototype: swipe through fictional profiles, reveal reciprocal matches, and persist decisions.',
   'razorpay-buildathon': 'Razorpay Buildathon project: AI-assisted payment recovery with causal evidence, governance and verified outcomes.',
   'arduino-smart-home': 'Arduino Uno prototype that monitors gas, flame, rain and light, with local alarms and automatic night lighting.',
   'kiro': 'Swipe through games, play instantly, and create games from prompts in one Android platform.',

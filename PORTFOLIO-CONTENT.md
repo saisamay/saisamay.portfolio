@@ -40,3 +40,7 @@ Public site requested by Samay: https://req2-test-ai.vercel.app/ . Confirmed the
 
 ## Campus Companion media
 Samay supplied actual app screenshots. The revised 27.5-second product film uses animated phone mockups, kinetic type, alternating ivory and dark-violet gradients inspired by Samay's reference, a short ElevenLabs narration, and an original 120 BPM score. The gallery uses the supplied classroom, timetable, faculty, events and login captures; personal identifiers and system status bars were removed. The video illustrates the app workflow, not a new live-connected acceptance test. Frontend source link only; backend credentials are under remediation.
+
+
+## Hiver and Coy (images only)
+Hiver: three actual locally rendered screenshots using fictional support queries, offline demo fallback with external LLM access disabled. Delivery-delay intent, three evidence-playbook metadata records and DEEP_ANALYSIS routing were observed; an explicit request for a human triggered HUMAN_ESCALATION. No production CRM integration, commercial benchmark or verified voice integration claimed. Coy: four actual production-build browser captures from a fresh isolated SQLite database seeded with fictional profiles. Six repository tests passed, and local browser actions confirmed pass, non-mutual like, mutual match and persistence after reload. No new videos requested for either project.
