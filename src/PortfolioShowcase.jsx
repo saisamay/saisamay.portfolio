@@ -6,6 +6,12 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
+  'razorpay-buildathon': [
+    still('razor-control.webp', 'Recovery Control Center · synthetic payment-test data'),
+    still('razor-case.webp', 'Failed-payment case and diagnosis · synthetic test data'),
+    still('razor-evidence.webp', 'Audit evidence and decision lineage · local demo'),
+    still('razor-governance.webp', 'Governance and safety controls · local demo'),
+  ],
   'hiver-chatbot': [
     still('hiver-overview.webp', 'Original local support-agent UI · offline research prototype'),
     still('hiver-intent.webp', 'Fictional support query · intent and evidence routing'),
@@ -44,6 +50,7 @@ const projectMedia = {
     still('jody-mobile.webp', 'Mobile dashboard · fictional test data'),
   ],
   'beyond-words': [
+    clip('/demos/beyond-words-saas-film.mp4', 'beyond-words-promo.webp', 'Beyond Words · product film with illustrative motion graphics'),
     still('beyond-studio.webp', 'Voice studio · local interface capture'),
   ],
   'interactive-portfolio': [

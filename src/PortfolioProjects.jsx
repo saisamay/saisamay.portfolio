@@ -65,13 +65,21 @@ const sections = [
   { id: 'engineering-page', title: 'Engineering', entries: [ 
     {
       name: 'Razorpay Buildathon — AI Revenue Recovery',
-      description: 'Built while participating in the Razorpay Buildathon: an evidence-driven payment recovery backend that reconstructs failed payment events, diagnoses eligibility, recommends interventions with AI, measures causal impact, and separates governance from recovery execution and outcome verification.',
+      description: 'Built during the Razorpay Buildathon: an evidence-driven payment recovery prototype using FastAPI, PostgreSQL and Redis Streams. It reconstructs failed-payment events safely, diagnoses failure causes, recommends eligible interventions, measures causal evidence, and separates AI recommendations from policy approval and outcome verification.',
       actions: [['View source', 'https://github.com/saisamay/Razorpay']],
+      credit: 'Buildathon participation project. Screens show synthetic payment-test records and local dashboard examples, not actual recovered revenue or an official Razorpay product.',
     },
     {
       name: 'Beyond Words',
-      description: 'A team-built voice companion prototype that uses both the transcript and vocal emotion cues to respond to what someone said and how they said it.',
-      actions: [['View source', 'https://github.com/saisamay/Beyond_Words'], ['Speech emotion recognition module', 'https://github.com/saisamay/Beyond_Words-Speech-Emotion-Recognizer']],
+      description: 'A team-built emotion-aware voice AI prototype. Speech recognition captures what was said, an Emotion2Vec+ classifier estimates vocal emotion cues, and Gemini combines the two to guide a context-aware reply delivered through text-to-speech.',
+      demoVideo: { src: '/demos/beyond-words-saas-film.mp4', poster: '/project-media/beyond-words-promo.webp' },
+      actions: [
+        ['Watch product film', '/demos/beyond-words-saas-film.mp4'],
+        ['Open voice studio (frontend)', 'https://beyond-words-kappa.vercel.app/'],
+        ['View source', 'https://github.com/saisamay/Beyond_Words'],
+        ['Speech emotion recognition module', 'https://github.com/saisamay/Beyond_Words-Speech-Emotion-Recognizer'],
+      ],
+      credit: 'Product film combines an actual interface capture with illustrative motion graphics. Public frontend is reachable; a connected live voice turn has not been reverified. Emotion cues are estimates, not diagnoses.',
     },
   ] },
   { id: 'design-page', title: 'Designs', entries: [
