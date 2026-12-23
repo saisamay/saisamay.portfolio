@@ -37,14 +37,14 @@ const sections = [
     {
       name: 'Hiver Chatbot',
       description: 'Built for a Hiver hiring assignment, this AI support research prototype classifies customer intent, retrieves relevant playbooks, checks safety and capability, and routes requests to automated handling, deeper analysis or human escalation. Emotion-aware chat and a talking-agent concept extend the design.',
-      actions: [['View support-agent source', 'https://github.com/saisamay/Hive-Chatbot']],
-      credit: 'Offline research prototype using fictional demo queries. No live Hiver, Amazon account or CRM actions. The emotion and voice concept is not demonstrated by the linked offline repository.',
+      actions: [['Try public demo', 'https://hiver-portfolio-demo.onrender.com'], ['View support-agent source', 'https://github.com/saisamay/Hive-Chatbot']],
+      credit: 'Public research demo with synthetic playbooks and deterministic guidance, not a live LLM or CRM integration. No Hiver or Amazon account actions, and no verified talking-agent integration.' ,
     },
     {
       name: 'Coy Discover',
       description: 'A full-stack discovery prototype built for Coy’s take-home assignment with Next.js and SQLite. Browse 30 fictional profiles, swipe to like or pass, and reveal matches only when both users like each other. Transactional persistence prevents duplicate decisions and preserves matches after reload.',
-      actions: [['View source', 'https://github.com/saisamay/coy-discover']],
-      credit: 'Standalone hiring exercise; all names, bios and portraits are fictional demo data.',
+      actions: [['Try public demo', 'https://coy-discover-samay.onrender.com'], ['View source', 'https://github.com/saisamay/coy-discover']],
+      credit: 'Standalone hiring exercise with fictional profiles. Visitor progress is isolated and survives reloads while the free instance is running, but may reset when the service sleeps or restarts.' ,
     },
     {
       name: 'K.I.R.O.',

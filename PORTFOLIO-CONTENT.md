@@ -44,3 +44,7 @@ Samay supplied actual app screenshots. The revised 27.5-second product film uses
 
 ## Hiver and Coy (images only)
 Hiver: three actual locally rendered screenshots using fictional support queries, offline demo fallback with external LLM access disabled. Delivery-delay intent, three evidence-playbook metadata records and DEEP_ANALYSIS routing were observed; an explicit request for a human triggered HUMAN_ESCALATION. No production CRM integration, commercial benchmark or verified voice integration claimed. Coy: four actual production-build browser captures from a fresh isolated SQLite database seeded with fictional profiles. Six repository tests passed, and local browser actions confirmed pass, non-mutual like, mutual match and persistence after reload. No new videos requested for either project.
+
+
+## Public portfolio deployments — Hiver and Coy
+Hiver: https://hiver-portfolio-demo.onrender.com — free Render public-offline demo, trained intent classifier and original trust/safety routing, synthetic retrieval examples, deterministic guidance, no external LLM or real account actions. Public /health returned 200. Coy: https://coy-discover-samay.onrender.com — free Render web service on the isolated portfolio/public-demo branch, per-visitor cookie and SQLite session partitioning. Public HTTPS smoke test verified reciprocal match, reload persistence, and a second visitor's independent feed and matches. Free services may take time to wake and local SQLite state resets on host spin-down/restart. No paid compute or automatic keep-awake polling.
