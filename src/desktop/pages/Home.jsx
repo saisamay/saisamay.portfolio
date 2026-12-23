@@ -18,6 +18,7 @@ const Home = () => {
   const [scrolled, setScrolled] = useState(false);
   const [dropZoneItem, setDropZoneItem] = useState(null);
   const [draggedItem, setDraggedItem] = useState(null);
+  const [keyboardRole, setKeyboardRole] = useState(null);
 
   const titleRef = useRef(null);
 
@@ -108,6 +109,7 @@ const Home = () => {
        */
       if (!hasScrolled) {
         setDropZoneItem(null);
+        setKeyboardRole(null);
       }
     };
 
@@ -122,6 +124,7 @@ const Home = () => {
 
   const handleDragStart = (event, role) => {
     event.dataTransfer.setData('text/plain', role);
+    setKeyboardRole(null);
     setDraggedItem(role);
   };
 
@@ -139,6 +142,7 @@ const Home = () => {
     }
 
     setDropZoneItem(role);
+    setKeyboardRole(null);
     setDraggedItem(null);
 
   };
@@ -158,8 +162,8 @@ const Home = () => {
      * Scrolled state:
      * Hi! I'm a
      */
-    if (dropZoneItem || draggedItem) {
-      const role = dropZoneItem || draggedItem;
+    if (dropZoneItem || draggedItem || keyboardRole) {
+      const role = dropZoneItem || draggedItem || keyboardRole;
 
       const article = vowelRegex.test(role.charAt(0))
         ? ' an'
@@ -204,13 +208,23 @@ const Home = () => {
               <div
                 id="category-drop-zone"
                 className="scrolled"
+                role="button"
+                tabIndex={0}
+                aria-label={keyboardRole ? `Drop ${keyboardRole}` : "Role drop target"}
+                onKeyDown={event => {
+                  if (keyboardRole && (event.key === "Enter" || event.key === " ")) {
+                    event.preventDefault();
+                    setDropZoneItem(keyboardRole);
+                    setKeyboardRole(null);
+                  }
+                }}
                 onDragOver={handleDragOver}
                 onDrop={handleDrop}
               >
 
                 {!dropZoneItem && (
                   <span className="placeholder-text">
-                    {draggedItem || '[Drop Here]'}
+                    {draggedItem || keyboardRole || '[Drop Here]'}
                   </span>
                 )}
 
@@ -269,7 +283,7 @@ const Home = () => {
           <div
             className={`categorySelect ${scrolled ? 'scrolled' : ''}`}
             role="group"
-            aria-label="Choose a role: drag it into the greeting or click it to preview"
+            aria-label="Drag a role into the greeting. Keyboard: choose a role, then activate the drop target."
             id="role-instructions"
             onDragOver={handleDragOver}
             onDrop={(event) => {
@@ -283,7 +297,8 @@ const Home = () => {
                   key={role}
                   id={role}
                   className="draggable-item"
-                  draggable="true" type="button" aria-haspopup="dialog" onClick={() => setDropZoneItem(role)}
+                  draggable="true" type="button" aria-pressed={keyboardRole === role}
+                  onClick={event => { if (event.detail === 0) setKeyboardRole(role); }}
                   onDragStart={(event) =>
                     handleDragStart(event, role)
                   }
