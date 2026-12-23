@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { useLocation } from 'react-router-dom';
+import { createPortal } from 'react-dom';
 import HomeRolePreview, { HOME_ROLES } from '../../HomeRolePreview';
 
 const greeting = "Hi! I'm";
@@ -10,7 +11,12 @@ export default function Home() {
   const [ready, setReady] = useState(false);
   const [selected, setSelected] = useState(null);
   const [dragged, setDragged] = useState(null);
+  const [ghost, setGhost] = useState(null);
+  const [overTarget, setOverTarget] = useState(false);
+  const [keyboardRole, setKeyboardRole] = useState(null);
   const roleSection = useRef(null);
+  const dropRef = useRef(null);
+  const gesture = useRef(null);
   const { key } = useLocation();
 
   useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
@@ -31,10 +37,36 @@ export default function Home() {
   }, []);
 
   const showRoles = () => roleSection.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const clearDrag = () => { gesture.current = null; setDragged(null); setGhost(null); setOverTarget(false); };
   const chooseRole = role => {
-    if (Object.hasOwn(HOME_ROLES, role)) { setSelected(role); setDragged(null); }
+    if (Object.hasOwn(HOME_ROLES, role)) { setSelected(role); setKeyboardRole(null); clearDrag(); }
   };
-  const article = /^[aeiou]/i.test(selected || dragged || '') ? 'an' : 'a';
+  const isOverDrop = (x, y) => {
+    const rect = dropRef.current?.getBoundingClientRect();
+    return !!rect && x >= rect.left && x <= rect.right && y >= rect.top && y <= rect.bottom;
+  };
+  const startDrag = (event, role) => {
+    if (!event.isPrimary || event.button !== 0) return;
+    setKeyboardRole(null);
+    gesture.current = { role, id: event.pointerId, x: event.clientX, y: event.clientY, moved: false };
+    event.currentTarget.setPointerCapture(event.pointerId);
+  };
+  const moveDrag = event => {
+    const current = gesture.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (!current.moved && Math.hypot(event.clientX - current.x, event.clientY - current.y) < 8) return;
+    current.moved = true;
+    setDragged(current.role);
+    setGhost({ x: event.clientX, y: event.clientY });
+    setOverTarget(isOverDrop(event.clientX, event.clientY));
+  };
+  const finishDrag = event => {
+    const current = gesture.current;
+    if (!current || current.id !== event.pointerId) return;
+    if (current.moved && isOverDrop(event.clientX, event.clientY)) chooseRole(current.role);
+    else clearDrag();
+  };
+  const article = /^[aeiou]/i.test(selected || dragged || keyboardRole || '') ? 'an' : 'a';
 
   return <main className="mobile-home">
     <section className="mobile-home-intro mobile-home-screen" aria-label="Introduction">
@@ -50,19 +82,23 @@ export default function Home() {
     <section className="mobile-home-roles mobile-home-screen" ref={roleSection} aria-labelledby="mobile-role-greeting">
       <div className="mobile-home-role-content">
         <h2 id="mobile-role-greeting" className="mobile-home-role-greeting">{greeting} {article}</h2>
-        <div id="category-drop-zone" className="mobile-home-drop-zone" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); chooseRole(e.dataTransfer.getData('text/plain')); }}>
-          <span className={selected ? 'mobile-home-chosen' : 'placeholder-text'}>[{selected || dragged || 'Pick a role'}]</span>
-        </div>
-        <div className="mobile-home-role-list" role="group" aria-label="Choose a role">
-          {roles.map(role => <button key={role} type="button" draggable aria-haspopup="dialog" onClick={() => chooseRole(role)}
-            onDragStart={e => { e.dataTransfer.setData('text/plain', role); setDragged(role); }} onDragEnd={() => setDragged(null)}>
+        <button ref={dropRef} type="button" id="category-drop-zone" className="mobile-home-drop-zone" data-over={overTarget}
+          aria-label={keyboardRole ? 'Drop ' + keyboardRole : 'Role drop target'} onClick={() => { if (keyboardRole) chooseRole(keyboardRole); }}>
+          <span className={selected || overTarget ? 'mobile-home-chosen' : 'placeholder-text'}>[{selected || dragged || keyboardRole || 'Drop Here'}]</span>
+        </button>
+        <div className="mobile-home-role-list" role="group" aria-label="Drag a role into the greeting" aria-describedby="mobile-role-hint">
+          {roles.map(role => <button key={role} type="button" draggable={false} data-dragged={dragged === role} aria-pressed={keyboardRole === role}
+            onPointerDown={event => startDrag(event, role)} onPointerMove={moveDrag} onPointerUp={finishDrag}
+            onPointerCancel={clearDrag} onLostPointerCapture={() => { if (gesture.current) clearDrag(); }}
+            onClick={event => { if (event.detail === 0) setKeyboardRole(role); }}>
             <span aria-hidden="true">[</span>{role}<span aria-hidden="true">]</span>
           </button>)}
         </div>
-        <p className="mobile-home-role-hint">Tap a role to see what I’ve made.</p>
+        <p id="mobile-role-hint" className="mobile-home-role-hint">{keyboardRole ? 'Select Drop to explore ' + keyboardRole + '.' : 'Drag a role into the greeting to explore.'}</p>
       </div>
       <img className="mobile-home-role-mascot" src="/Assets/wavingDude.gif" width="630" height="844" alt="" loading="lazy" />
     </section>
+    {ghost && dragged && createPortal(<span className="mobile-role-drag-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">[{dragged}]</span>, document.body)}
     <HomeRolePreview role={selected} onClose={() => setSelected(null)} />
   </main>;
 }
