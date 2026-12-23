@@ -49,9 +49,10 @@ const sections = [
     {
       name: 'K.I.R.O.',
       description: 'An Android game discovery platform: swipe through games, play in a shared player, and build games from prompts.',
-      demoVideo: { src: 'https://raw.githubusercontent.com/saisamay/K.I.R.O/main/Demo/Kiro-browser-preview.mp4' },
+      demoVideo: { src: '/demos/kiro-preview.mp4', poster: '/project-media/kiro-preview-poster.webp' },
+      credit: 'Product concept film with illustrative gameplay; actual Android interface screenshots are shown separately.',
       actions: [
-        ['Watch browser walkthrough', 'https://github.com/saisamay/K.I.R.O/blob/main/Demo/Kiro-browser-preview.mp4'],
+        ['Watch product film', '/demos/kiro-preview.mp4'],
         ['Download offline Android preview', 'https://github.com/saisamay/K.I.R.O/raw/refs/heads/main/APK/Kiro-preview.apk'],
         ['View source', 'https://github.com/saisamay/K.I.R.O'],
       ],

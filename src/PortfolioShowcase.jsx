@@ -39,7 +39,7 @@ const projectMedia = {
     still('arduino-2.webp', 'Testing the sensors and LCD'),
   ],
   kiro: [
-    clip('https://raw.githubusercontent.com/saisamay/K.I.R.O/main/Demo/Kiro-browser-preview.mp4', 'kiro-2.webp', 'Browser preview walkthrough'),
+    clip('/demos/kiro-preview.mp4', 'kiro-preview-poster.webp', 'KIRO product film · concept preview'),
     still('kiro-2.webp', 'Game Scroll'),
     still('kiro-10.webp', 'Creator profile'),
     still('kiro-14.webp', 'Make Your Own Game'),
