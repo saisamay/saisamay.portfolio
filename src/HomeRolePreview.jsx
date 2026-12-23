@@ -35,7 +35,7 @@ export const HOME_ROLES = {
       { name: 'JODY', detail: 'Full stack · career tools', image: media + 'jody-dashboard.webp', to: project('jody') },
       { name: 'Beyond Words', detail: 'Applied AI · voice companion', image: media + 'beyond-studio.webp', to: project('beyond-words') },
     ],
-    cta: 'Explore my projects', to: project('kiro'),
+    cta: 'Explore my projects', to: project('campus-companion'),
     extra: { label: 'GitHub ↗', href: 'https://github.com/saisamay' },
   },
 };

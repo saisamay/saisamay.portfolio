@@ -15,6 +15,25 @@ const sections = [
   ] },
   { id: 'programming-page', title: 'Development', entries: [
     {
+      name: 'Campus Companion',
+      description: 'A role-based Flutter campus management platform bringing timetables, classroom availability, faculty discovery, class updates, events, and notifications into one place for students and campus staff.',
+      actions: [['View source', 'https://github.com/saisamay/Real-Time-Campus-Companion']],
+    },
+    {
+      name: 'Req2TestAI',
+      description: 'An agentic AI testing assistant that turns software requirements documents into structured test cases. Upload an SRS PDF, extract and classify requirements, and generate test scenarios with retrieval-assisted context and live progress updates.',
+    },
+    {
+      name: 'Hiver Chatbot',
+      description: 'An AI customer-support prototype built for Hiver. It combines intent recognition, retrieval-grounded responses and trust-aware escalation, with an emotion-aware conversational experience and talking-agent concept. The linked repository demonstrates the offline support pipeline.',
+      actions: [['View support-agent source', 'https://github.com/saisamay/Hive-Chatbot']],
+    },
+    {
+      name: 'Coy Discover',
+      description: 'A full-stack take-home prototype for mutual-match discovery. Swipe through fictional profiles, reveal a match only after reciprocal likes, and persist decisions in SQLite with transactional duplicate protection.',
+      actions: [['View source', 'https://github.com/saisamay/coy-discover']],
+    },
+    {
       name: 'K.I.R.O.',
       description: 'An Android game discovery platform: swipe through games, play in a shared player, and build games from prompts.',
       demoVideo: { src: 'https://raw.githubusercontent.com/saisamay/K.I.R.O/main/Demo/Kiro-browser-preview.mp4' },
@@ -30,11 +49,16 @@ const sections = [
       actions: [['View source', 'https://github.com/saisamay/JODY--Job-Applying-Buddy']],
     },
   ] },
-  { id: 'engineering-page', title: 'Engineering', entries: [
+  { id: 'engineering-page', title: 'Engineering', entries: [ 
+    {
+      name: 'Razorpay Buildathon — AI Revenue Recovery',
+      description: 'Built while participating in the Razorpay Buildathon: an evidence-driven payment recovery backend that reconstructs failed payment events, diagnoses eligibility, recommends interventions with AI, measures causal impact, and separates governance from recovery execution and outcome verification.',
+      actions: [['View source', 'https://github.com/saisamay/Razorpay']],
+    },
     {
       name: 'Beyond Words',
       description: 'A team-built voice companion prototype that uses both the transcript and vocal emotion cues to respond to what someone said and how they said it.',
-      actions: [['View source', 'https://github.com/saisamay/Beyond_Words']],
+      actions: [['View source', 'https://github.com/saisamay/Beyond_Words'], ['Speech emotion recognition module', 'https://github.com/saisamay/Beyond_Words-Speech-Emotion-Recognizer']],
     },
   ] },
   { id: 'design-page', title: 'Designs', entries: [
@@ -60,6 +84,8 @@ const slugs = {
   'publications-page': 'publications',
 };
 const itemSlugs = {
+  'Campus Companion': 'campus-companion', Req2TestAI: 'req2testai', 'Hiver Chatbot': 'hiver-chatbot',
+  'Coy Discover': 'coy-discover', 'Razorpay Buildathon — AI Revenue Recovery': 'razorpay-buildathon',
   'K.I.R.O.': 'kiro', JODY: 'jody', 'Beyond Words': 'beyond-words',
   'Arduino Smart Home Monitoring & Alerts': 'arduino-smart-home',
   'K.I.R.O. interaction design': 'kiro-interaction-design', 'Interactive Portfolio': 'interactive-portfolio', HELPR: 'helpr',
@@ -96,8 +122,14 @@ function ProjectContent({ item, mobile = false }) {
 
 // The project feed is intentionally flat. Category paths still resolve old links.
 const isProjectSection = section => section && !['experience-page', 'publications-page'].includes(section.id);
+const projectOrder = [
+  'campus-companion', 'req2testai', 'hiver-chatbot', 'coy-discover',
+  'arduino-smart-home', 'kiro', 'jody', 'beyond-words', 'razorpay-buildathon',
+  'kiro-interaction-design', 'interactive-portfolio',
+];
 const projectEntries = sections.filter(isProjectSection).flatMap(section =>
-  section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
+  section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })))
+  .sort((a, b) => projectOrder.indexOf(a.slug) - projectOrder.indexOf(b.slug));
 const projectHash = slug => '#project-' + slug;
 const publicationEntries = sections.filter(section => section.id === 'publications-page').flatMap(section => section.entries.map(item => ({ section, item, slug: itemSlugs[item.name] })));
 

@@ -101,6 +101,11 @@ function MediaGallery({ slug, name, active }) {
 }
 
 const mobileSummaries = {
+  'campus-companion': 'A Flutter campus hub for timetables, classrooms, faculty, events and real-time updates.',
+  req2testai: 'Upload a software requirements PDF to generate structured AI-assisted test cases.',
+  'hiver-chatbot': 'A Hiver support-agent prototype with grounded AI responses, trust routing and an emotion-aware talking-agent concept.',
+  'coy-discover': 'Swipe through demo profiles and discover reciprocal matches, backed by persistent SQLite state.',
+  'razorpay-buildathon': 'Razorpay Buildathon project: AI-assisted payment recovery with causal evidence, governance and verified outcomes.',
   'arduino-smart-home': 'Arduino Uno prototype that monitors gas, flame, rain and light, with local alarms and automatic night lighting.',
   'kiro': 'Swipe through games, play instantly, and create games from prompts in one Android platform.',
   'jody': 'A job application workspace that finds and reviews listings, then prepares tailored application materials.',
