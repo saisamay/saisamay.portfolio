@@ -14,12 +14,29 @@ export default function Home() {
   const [ghost, setGhost] = useState(null);
   const [overTarget, setOverTarget] = useState(false);
   const [keyboardRole, setKeyboardRole] = useState(null);
-  const roleSection = useRef(null);
+  const [rolesVisible, setRolesVisible] = useState(false);
+  const journeyRef = useRef(null);
+  const stageRef = useRef(null);
   const dropRef = useRef(null);
   const gesture = useRef(null);
   const { key } = useLocation();
 
-  useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
+  useLayoutEffect(() => { setRolesVisible(false); window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
+
+  useEffect(() => {
+    const syncStage = () => {
+      const journey = journeyRef.current;
+      const stage = stageRef.current;
+      if (!journey || !stage) return;
+      const travel = Math.max(1, journey.offsetHeight - stage.offsetHeight);
+      const progress = (64 - journey.getBoundingClientRect().top) / travel;
+      setRolesVisible(progress >= 0.32);
+    };
+    syncStage();
+    window.addEventListener('scroll', syncStage, { passive: true });
+    window.addEventListener('resize', syncStage);
+    return () => { window.removeEventListener('scroll', syncStage); window.removeEventListener('resize', syncStage); };
+  }, []);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -36,7 +53,13 @@ export default function Home() {
     return () => clearTimeout(timer);
   }, []);
 
-  const showRoles = () => roleSection.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const showRoles = () => {
+    const journey = journeyRef.current;
+    const stage = stageRef.current;
+    if (!journey || !stage) return;
+    const start = window.scrollY + journey.getBoundingClientRect().top - 64;
+    window.scrollTo({ top: start + Math.max(1, journey.offsetHeight - stage.offsetHeight) * 0.7, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
   const clearDrag = () => { gesture.current = null; setDragged(null); setGhost(null); setOverTarget(false); };
   const chooseRole = role => {
     if (Object.hasOwn(HOME_ROLES, role)) { setSelected(role); setKeyboardRole(null); clearDrag(); }
@@ -69,18 +92,16 @@ export default function Home() {
   const article = /^[aeiou]/i.test(selected || dragged || keyboardRole || '') ? 'an' : 'a';
 
   return <main className="mobile-home">
-    <section className="mobile-home-intro mobile-home-screen" aria-label="Introduction">
-      <div className="mobile-home-greeting">
+    <section className="mobile-home-journey" ref={journeyRef}>
+      <div className="mobile-home-stage" ref={stageRef} data-roles={rolesVisible}>
+        <div className="mobile-home-stage-content">
+      {!rolesVisible ? <div className="mobile-home-greeting" key="intro" aria-label="Introduction">
         <h2 className="typewriter-animation">{typed}</h2>
         <h1 id="scroll-title" className={ready ? 'hero-title-visible' : ''}>Samay</h1>
         <button type="button" className="mobile-home-scroll-button" onClick={showRoles}>
           <span aria-hidden="true">↓</span> Scroll down
         </button>
-      </div>
-      <img className={`mobile-home-mascot${ready ? ' is-ready' : ''}`} src="/Assets/wavingDude.gif" width="630" height="844" alt="" />
-    </section>
-    <section className="mobile-home-roles mobile-home-screen" ref={roleSection} aria-labelledby="mobile-role-greeting">
-      <div className="mobile-home-role-content">
+      </div> : <div className="mobile-home-role-content" key="roles">
         <h2 id="mobile-role-greeting" className="mobile-home-role-greeting">{greeting} {article}</h2>
         <button ref={dropRef} type="button" id="category-drop-zone" className="mobile-home-drop-zone" data-over={overTarget}
           aria-label={keyboardRole ? 'Drop ' + keyboardRole : 'Role drop target'} onClick={() => { if (keyboardRole) chooseRole(keyboardRole); }}>
@@ -95,8 +116,10 @@ export default function Home() {
           </button>)}
         </div>
         <p id="mobile-role-hint" className="mobile-home-role-hint">{keyboardRole ? 'Select Drop to explore ' + keyboardRole + '.' : 'Drag a role into the greeting to explore.'}</p>
+      </div>}
+        </div>
+        <img className={`mobile-home-mascot${ready ? ' is-ready' : ''}`} src="/Assets/wavingDude.gif" width="630" height="844" alt="" />
       </div>
-      <img className="mobile-home-role-mascot" src="/Assets/wavingDude.gif" width="630" height="844" alt="" loading="lazy" />
     </section>
     {ghost && dragged && createPortal(<span className="mobile-role-drag-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">[{dragged}]</span>, document.body)}
     <HomeRolePreview role={selected} onClose={() => setSelected(null)} />
