@@ -21,7 +21,13 @@ const sections = [
     },
     {
       name: 'Req2TestAI',
-      description: 'An agentic AI testing assistant that turns software requirements documents into structured test cases. Upload an SRS PDF, extract and classify requirements, and generate test scenarios with retrieval-assisted context and live progress updates.',
+      description: 'Turn an SRS PDF into a structured test plan: AI extracts and classifies requirements, generates module-specific test cases, estimates coverage, flags potential gaps, and maps requirements to tests. Review the results and export to Excel.',
+      demoVideo: { src: '/demos/req2testai-product-film.mp4', poster: '/project-media/req2testai-promo.webp' },
+      actions: [
+        ['Try it live', 'https://req2-test-ai.vercel.app/'],
+        ['Watch product film', '/demos/req2testai-product-film.mp4'],
+      ],
+      credit: 'Product film uses illustrative concept visuals and sample data; it is not a recording of the live interface.'
     },
     {
       name: 'Hiver Chatbot',

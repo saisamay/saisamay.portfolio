@@ -6,6 +6,7 @@ const still = (file, caption) => ({ kind: 'image', src: root + file, caption });
 const clip = (src, poster, caption) => ({ kind: 'video', src, poster: root + poster, caption });
 
 const projectMedia = {
+  req2testai: [clip('/demos/req2testai-product-film.mp4', 'req2testai-promo.webp', 'Product film · illustrative workflow')],
   helpr: [still('helpr-research.jpeg', 'Research figures 2–3 · input scene and detection results')],
   'arduino-smart-home': [
     clip('/demos/arduino-smart-home-demo.mp4', 'arduino-21.webp', 'Hardware demo'),
