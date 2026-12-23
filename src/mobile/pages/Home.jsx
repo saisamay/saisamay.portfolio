@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useLocation } from 'react-router-dom';
 import HomeRolePreview, { HOME_ROLES } from '../../HomeRolePreview';
 
 const greeting = "Hi! I'm";
@@ -10,6 +11,9 @@ export default function Home() {
   const [selected, setSelected] = useState(null);
   const [dragged, setDragged] = useState(null);
   const roleSection = useRef(null);
+  const { key } = useLocation();
+
+  useLayoutEffect(() => { window.scrollTo({ top: 0, behavior: 'instant' }); }, [key]);
 
   useEffect(() => {
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {

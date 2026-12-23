@@ -78,12 +78,13 @@ export function PortfolioScroll() {
   return null;
 }
 
-function ProjectContent({ item }) {
+function ProjectContent({ item, mobile = false }) {
+  const mobilePoster = item.name === 'K.I.R.O.' ? '/project-media/kiro-2.webp' : item.name === 'Arduino Smart Home Monitoring & Alerts' ? '/project-media/arduino-21.webp' : undefined;
   return <article className="portfolio-card portfolio-detail">
     <p>{item.description}</p>
     {item.credit && <p className="portfolio-note">{item.credit}</p>}
     {item.demoVideo && <video controls playsInline preload="none" src={item.demoVideo.src}
-      poster={item.demoVideo.poster} aria-label={item.name + ' demo video'}>
+      poster={item.demoVideo.poster || (mobile ? mobilePoster : undefined)} aria-label={item.name + ' demo video'}>
       {item.demoVideo.captions && <track kind="captions" src={item.demoVideo.captions} srcLang="en" label="English" />}
       <a href={item.demoVideo.src}>Open demo video</a>
     </video>}
@@ -287,7 +288,7 @@ export default function PortfolioProjects({ publications = false, mobile = false
     <PortfolioHeader title={item.name} description={section.title} />
     <div className="portfolio-content">
       <Link className="portfolio-back" to={isProjectSection(section) ? '/projects' + projectHash(itemSlugs[item.name]) : pathOf(section)}>← Back to {isProjectSection(section) ? 'Projects' : section.title}</Link>
-      <ProjectContent item={item} />
+      <ProjectContent item={item} mobile={mobile} />
     </div>
   </main>;
 
