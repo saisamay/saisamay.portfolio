@@ -1,206 +1,64 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import HomeRolePreview, { HOME_ROLES } from '../../HomeRolePreview';
 
-const initialText = "Hi! I'm";
-const typingSpeed = 100;
-const wordDelay = 150;
-const vowelRegex = /^[aeiouAEIOU]$/;
+const greeting = "Hi! I'm";
+const roles = Object.keys(HOME_ROLES);
 
-const categories = Object.keys(HOME_ROLES);
+export default function Home() {
+  const [typed, setTyped] = useState('');
+  const [ready, setReady] = useState(false);
+  const [selected, setSelected] = useState(null);
+  const [dragged, setDragged] = useState(null);
+  const roleSection = useRef(null);
 
-const Home = () => {
-  const [typedText, setTypedText] = useState('');
-  const [animationsComplete, setAnimationsComplete] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
-  const [dropZoneItem, setDropZoneItem] = useState(null); // id of dropped item
-  const [draggedItem, setDraggedItem] = useState(null);
-  
-  const titleRef = useRef(null);
-  const gifRef = useRef(null);
-
-  // Typewriter effect
   useEffect(() => {
-    let isMounted = true;
-    const typeText = async () => {
-      let currentText = '';
-      for (const char of initialText) {
-        if (!isMounted) break;
-        currentText += char;
-        setTypedText(currentText);
-        let delay = typingSpeed;
-        if (char === ' ') delay += wordDelay;
-        await new Promise(res => setTimeout(res, delay));
-      }
-      if (isMounted) {
-        setTimeout(() => {
-          setAnimationsComplete(true);
-        }, 250);
-      }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setTyped(greeting); setReady(true); return;
+    }
+    let index = 0;
+    let timer;
+    const step = () => {
+      index += 1; setTyped(greeting.slice(0, index));
+      if (index < greeting.length) timer = setTimeout(step, greeting[index - 1] === ' ' ? 250 : 100);
+      else timer = setTimeout(() => setReady(true), 200);
     };
-    
-    // Initial delay before typing
-    const timeoutId = setTimeout(() => {
-      typeText();
-    }, 250);
-    
-    return () => {
-      isMounted = false;
-      clearTimeout(timeoutId);
-    };
+    timer = setTimeout(step, 180);
+    return () => clearTimeout(timer);
   }, []);
 
-  // Scroll effect
-  useEffect(() => {
-    const handleScroll = () => {
-      if (!animationsComplete) return;
-      const scrollY = window.scrollY;
-      
-      if (scrollY > 300) {
-        setScrolled(true);
-      } else {
-        setScrolled(false);
-        // If returning to top, put dropped item back
-        if (dropZoneItem) {
-          setDropZoneItem(null);
-        }
-      }
-      
-      // Title fade
-      if (titleRef.current) {
-        let opacity = 1 - Math.min(scrollY / 200, 1);
-        titleRef.current.style.opacity = opacity;
-      }
-    };
-    
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, [animationsComplete, dropZoneItem]);
-
-  const handleDragStart = (e, id) => {
-    e.dataTransfer.setData("text/plain", id);
-    setDraggedItem(id);
+  const showRoles = () => roleSection.current?.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  const chooseRole = role => {
+    if (Object.hasOwn(HOME_ROLES, role)) { setSelected(role); setDragged(null); }
   };
+  const article = /^[aeiou]/i.test(selected || dragged || '') ? 'an' : 'a';
 
-  const handleDragOver = (e) => {
-    e.preventDefault();
-  };
-
-  const handleDrop = (e) => {
-    e.preventDefault();
-    const id = e.dataTransfer.getData("text/plain");
-    if (!Object.hasOwn(HOME_ROLES, id)) return;
-    setDropZoneItem(id);
-    setDraggedItem(null);
-  };
-
-  // Determine article
-  const getDisplayText = () => {
-    if (!scrolled) return typedText;
-    if (dropZoneItem || draggedItem) {
-      const item = dropZoneItem || draggedItem;
-      const article = vowelRegex.test(item.charAt(0)) ? " an" : " a";
-      return initialText + article;
-    }
-    return initialText + " a";
-  };
-
-  
-
-  return (
-    <main>
-      <section className="landing">
-        <div className="job-role-container">
-          <h2 className={`typewriter-animation ${scrolled ? 'scrolled shift-left' : ''}`}>
-            {getDisplayText()}
-          </h2>
-          <div 
-            id="category-drop-zone" 
-            className={scrolled ? 'scrolled' : ''}
-            onDragOver={handleDragOver}
-            onDrop={handleDrop}
-          >
-            {!dropZoneItem && <span className="placeholder-text">{draggedItem || "[Drop Here]"}</span>}
-            {dropZoneItem && (
-              <span className="draggable-item">
-                <span className="bracket" aria-hidden="true">[</span>{dropZoneItem}<span className="bracket" aria-hidden="true">]</span>
-              </span>
-            )}
-          </div>
+  return <main className="mobile-home">
+    <section className="mobile-home-intro mobile-home-screen" aria-label="Introduction">
+      <div className="mobile-home-greeting">
+        <h2 className="typewriter-animation">{typed}</h2>
+        <h1 id="scroll-title" className={ready ? 'hero-title-visible' : ''}>Samay</h1>
+        <button type="button" className="mobile-home-scroll-button" onClick={showRoles}>
+          <span aria-hidden="true">↓</span> Scroll down
+        </button>
+      </div>
+      <img className={`mobile-home-mascot${ready ? ' is-ready' : ''}`} src="/Assets/wavingDude.gif" width="630" height="844" alt="" />
+    </section>
+    <section className="mobile-home-roles mobile-home-screen" ref={roleSection} aria-labelledby="mobile-role-greeting">
+      <div className="mobile-home-role-content">
+        <h2 id="mobile-role-greeting" className="mobile-home-role-greeting">{greeting} {article}</h2>
+        <div id="category-drop-zone" className="mobile-home-drop-zone" onDragOver={e => e.preventDefault()} onDrop={e => { e.preventDefault(); chooseRole(e.dataTransfer.getData('text/plain')); }}>
+          <span className={selected ? 'mobile-home-chosen' : 'placeholder-text'}>[{selected || dragged || 'Pick a role'}]</span>
         </div>
-
-        <h1 
-          id="scroll-title" 
-          ref={titleRef}
-          style={{
-            transform: animationsComplete ? 'translateY(0)' : 'translateY(200px)',
-            opacity: animationsComplete ? 1 : 0,
-            transition: 'transform 0.7s cubic-bezier(.2,1.2,.6,1), opacity 0.5s'
-          }}
-        >
-          Samay
-        </h1>
-      </section>
-
-      <aside 
-        className="bottom-gif" 
-        aria-hidden="true"
-        ref={gifRef}
-        style={{
-          transform: animationsComplete ? 'translateY(0)' : 'translateY(100px)',
-          opacity: animationsComplete ? 1 : 0,
-          transition: 'transform 1.2s cubic-bezier(.4,1.25,.6,1), opacity 0.5s'
-        }}
-      >
-        <img height="844" width="630" src="/Assets/wavingDude.gif" alt="Waving Dude" />
-      </aside>
-
-      <div 
-        className="scroll-down-text wave-text"
-        style={{
-          opacity: (animationsComplete && !scrolled) ? 1 : 0,
-          transition: 'opacity 0.7s'
-        }}
-      >
-        <span className="arrow-icon" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style={{verticalAlign: 'middle'}}>
-            <path d="M12 5v14m0 0l-6-6m6 6l6-6" stroke="#666" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-          </svg>
-        </span>
-        <span>S</span><span>c</span><span>r</span><span>o</span><span>l</span><span>l</span>
-        <span style={{marginLeft: '0.5ch'}}></span>
-        <span>D</span><span>o</span><span>w</span><span>n</span>
+        <div className="mobile-home-role-list" role="group" aria-label="Choose a role">
+          {roles.map(role => <button key={role} type="button" draggable aria-haspopup="dialog" onClick={() => chooseRole(role)}
+            onDragStart={e => { e.dataTransfer.setData('text/plain', role); setDragged(role); }} onDragEnd={() => setDragged(null)}>
+            <span aria-hidden="true">[</span>{role}<span aria-hidden="true">]</span>
+          </button>)}
+        </div>
+        <p className="mobile-home-role-hint">Tap a role to see what I’ve made.</p>
       </div>
-
-      <div 
-        className={`categorySelect ${scrolled ? 'scrolled' : ''}`} 
-        role="group" 
-        aria-label="Choose a role: drag it into the greeting or tap it to preview"
-        id="role-instructions"
-        onDragOver={handleDragOver}
-        onDrop={(e) => {
-          e.preventDefault();
-          setDropZoneItem(null);
-        }}
-      >
-        {categories.map(cat => (
-            <button 
-              key={cat}
-              id={cat} 
-              className="draggable-item" 
-              draggable="true" type="button" aria-haspopup="dialog" onClick={() => setDropZoneItem(cat)}
-              onDragStart={(e) => handleDragStart(e, cat)}
-              onDragEnd={() => setDraggedItem(null)}
-              style={{ opacity: draggedItem === cat ? 0.5 : 1 }}
-            >
-              <span className="bracket" aria-hidden="true">[</span>{cat}<span className="bracket" aria-hidden="true">]</span>
-            </button>
-        ))}
-      </div>
-
-      <HomeRolePreview role={dropZoneItem} onClose={() => setDropZoneItem(null)} />
-      <section className="temp-section"></section>
-    </main>
-  );
-};
-
-export default Home;
+      <img className="mobile-home-role-mascot" src="/Assets/wavingDude.gif" width="630" height="844" alt="" loading="lazy" />
+    </section>
+    <HomeRolePreview role={selected} onClose={() => setSelected(null)} />
+  </main>;
+}

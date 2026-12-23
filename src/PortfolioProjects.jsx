@@ -151,6 +151,13 @@ function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
     if (target && Math.abs(region.scrollTop - target.offsetTop) > 1) region.scrollTop = target.offsetTop;
   }, [initialIndex, location.key]);
 
+  const moveProject = delta => {
+    const region = regionRef.current;
+    const slide = region?.children[indexRef.current + delta];
+    if (!slide) return;
+    region.scrollTo({ top: slide.offsetTop, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+
   const onScroll = event => {
     const region = event.currentTarget;
     let nearest = 0;
@@ -170,6 +177,11 @@ function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
   return <main className="portfolio-page">
     <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
     <div className="portfolio-content">
+      {!publications && <div className="portfolio-mobile-project-controls" aria-label="Browse projects">
+        <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => moveProject(-1)}>↑</button>
+        <span aria-live="polite">{index + 1} / {entries.length} · Swipe to browse</span>
+        <button type="button" aria-label="Next project" disabled={index === entries.length - 1} onClick={() => moveProject(1)}>↓</button>
+      </div>}
       <div className="portfolio-project-feed" ref={regionRef} role="region" tabIndex={0}
         aria-label={publications ? 'Publications, scroll to move between papers' : 'Projects, scroll to move between projects'} onScroll={onScroll}>
         {entries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>

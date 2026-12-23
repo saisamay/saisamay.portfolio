@@ -2351,3 +2351,68 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
   .role-work-grid[data-count="1"] img { max-height: 185px; }
   .role-preview-actions { gap: .5rem .85rem; margin-top: 1rem; }
 }
+
+/* Mobile-only layout repair: two natural-flow hero screens replace desktop
+   fixed coordinates, which clipped the role picker and animated character. */
+.portfolio-mobile-project-controls { display: none; }
+@media (max-width: 768px) {
+  .mobile-app-container .navbar { background: #fff; }
+  .mobile-home { width: 100%; }
+  .mobile-home-screen { min-height: calc(100vh - 64px); min-height: calc(100svh - 64px); width: 100%; max-width: 100%; display: flex; flex-direction: column; align-items: center; justify-content: space-between; padding: clamp(1rem, 4vw, 2rem) 1rem 0; overflow: hidden; text-align: center; }
+  .mobile-home-greeting { display: flex; flex-direction: column; align-items: center; justify-content: center; flex: 1 0 auto; width: 100%; min-width: 0; gap: .6rem; padding-block: 1rem; }
+  .mobile-home-greeting .typewriter-animation { font-size: clamp(1.8rem, 9vw, 3.4rem); letter-spacing: .08em; }
+  .mobile-home-greeting #scroll-title { font-size: clamp(3.2rem, 17vw, 5.8rem); line-height: 1.1; white-space: normal; }
+  .mobile-home-scroll-button { display: flex; align-items: center; justify-content: center; gap: .45rem; min-height: 44px; margin-top: .7rem; padding: .45rem .8rem; background: transparent; border: 0; color: #59584f; font: inherit; font-size: .95rem; cursor: pointer; }
+  .mobile-home-scroll-button span { font-size: 1.35rem; color: var(--color-black); }
+  .mobile-home-mascot, .mobile-home-role-mascot { display: block; flex: none; width: auto; max-width: 90%; height: clamp(145px, 32svh, 330px); object-fit: contain; object-position: bottom center; mix-blend-mode: multiply; }
+  .mobile-home-mascot { opacity: 0; transform: translateY(35px); transition: opacity .45s ease, transform .65s var(--ease-bouncy); }
+  .mobile-home-mascot.is-ready { opacity: 1; transform: none; }
+  .mobile-home-roles { scroll-margin-top: 64px; }
+  .mobile-home-role-content { display: flex; flex: 1 0 auto; min-width: 0; width: min(100%, 440px); flex-direction: column; align-items: center; justify-content: center; gap: .75rem; padding-block: 1.2rem; }
+  .mobile-home-role-greeting { font-family: var(--font-primary); font-weight: 400; font-size: clamp(1.55rem, 7vw, 2.6rem); letter-spacing: .04em; line-height: 1.2; }
+  #category-drop-zone.mobile-home-drop-zone { display: flex; opacity: 1; min-width: min(215px, 100%); max-width: 100%; min-height: 42px; padding-inline: .2rem; margin: 0 0 .45rem; }
+  .mobile-home-drop-zone .placeholder-text, .mobile-home-chosen { font-family: var(--font-primary); font-size: clamp(1.3rem, 6vw, 2rem); color: var(--color-black); white-space: normal; overflow-wrap: anywhere; }
+  .mobile-home-role-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); width: 100%; gap: .45rem; padding: .6rem; border: 2px dashed var(--color-black); border-radius: 10px; }
+  .mobile-home-role-list button { min-height: 48px; min-width: 0; padding: .4rem .25rem; border: 1px solid transparent; border-radius: 7px; background: #fff; color: var(--color-black); font: inherit; font-size: clamp(.8rem, 3.9vw, 1rem); cursor: pointer; }
+  .mobile-home-role-list button span { color: var(--color-primary-dark); font-weight: 700; }
+  .mobile-home-role-list button:active { background: #fff4e4; border-color: #efcf9f; }
+  .mobile-home-role-list button:focus-visible, .mobile-home-scroll-button:focus-visible { outline: 2px solid #a95a00; outline-offset: 3px; }
+  .mobile-home-role-hint { color: #59584f; font-size: .82rem; line-height: 1.5; }
+  .mobile-home-role-mascot { height: clamp(105px, 22svh, 215px); }
+  /* Keep section typography, media and controls readable without a long empty header. */
+  .mobile-app-container .portfolio-header { padding: 1.6rem 1rem 1.2rem; }
+  .mobile-app-container .portfolio-header h1 { font-size: clamp(1.9rem, 6vw, 2.45rem); }
+  .mobile-app-container .portfolio-header h1::after { height: 4px; width: 70px; margin: .75rem auto .85rem; }
+  .mobile-app-container .portfolio-header p { font-family: var(--font-secondary); font-size: 1rem; line-height: 1.45; }
+  .mobile-app-container .portfolio-content { width: min(calc(100% - 28px), 980px); padding-top: .9rem; margin-bottom: 2rem; }
+  .mobile-app-container .portfolio-card p { font-family: var(--font-secondary); font-size: 1rem; line-height: 1.55; }
+  .mobile-app-container .portfolio-card { padding: 1rem; }
+  .mobile-app-container .portfolio-button { font-family: var(--font-secondary); line-height: 1.35; padding: .65rem .9rem; }
+  .mobile-app-container .portfolio-showcase { gap: .85rem; }
+  .mobile-app-container .portfolio-showcase-copy { gap: .65rem; }
+  .mobile-app-container .portfolio-project-feed .portfolio-project-slide-content { padding: .25rem .25rem .65rem; }
+  .mobile-app-container .project-media-stage { padding: .65rem; }
+  .mobile-app-container .project-media-arrow { width: 36px; height: 36px; }
+  .mobile-app-container .project-media-prev { left: -.45rem; }
+  .mobile-app-container .project-media-next { right: -.45rem; }
+  .mobile-app-container .portfolio-showcase-copy .portfolio-publication-meta, .mobile-app-container .portfolio-showcase-copy .portfolio-publication-authors { font-size: .9rem; }
+  .mobile-app-container .portfolio-mobile-project-controls { display: flex; align-items: center; justify-content: space-between; gap: .5rem; padding: 0 .25rem .65rem; font-family: var(--font-secondary); font-size: .86rem; color: #59584f; }
+  .mobile-app-container .portfolio-mobile-project-controls button { min-width: 44px; height: 44px; border: 1px solid #dfdcd2; border-radius: 50%; color: var(--color-black); background: #fff; font: inherit; font-size: 1.25rem; cursor: pointer; }
+  .mobile-app-container .portfolio-mobile-project-controls button:disabled { opacity: .35; cursor: default; }
+  .mobile-app-container .portfolio-project-feed-footer { display: none; }
+  .mobile-app-container .portfolio-experience-layout { gap: .75rem; }
+  .mobile-app-container .portfolio-career-nav li { margin-bottom: .3rem; }
+  .mobile-app-container .portfolio-career-nav button { gap: .25rem; padding: .55rem .65rem; }
+  .mobile-app-container .portfolio-career-nav strong { font-size: 1rem; }
+  .mobile-app-container .portfolio-career-status { font-size: .7rem; }
+  .mobile-app-container .portfolio-contact input, .mobile-app-container .portfolio-contact textarea { font-size: 16px; }
+  .mobile-app-container .contact-footer { position: relative; height: auto; min-height: 0; padding-top: 1.5rem; border-radius: 36px 36px 0 0; }
+  .mobile-app-container .footer-content-wrapper { padding: 1.25rem 1rem 1.8rem; }
+  .mobile-app-container .footer-title { font-size: clamp(2rem, 8vw, 3.2rem); }
+  .mobile-app-container .footer-links { flex-direction: row; gap: 1.1rem; margin-top: 1.5rem; }
+  .mobile-app-container .footer-bottom-bar { padding: 1rem; text-align: center; }
+}
+@media (max-width: 768px) and (prefers-reduced-motion: reduce) {
+  .mobile-home-mascot, .mobile-home-greeting #scroll-title { transition: none; }
+  .mobile-home-greeting .typewriter-animation { animation: none; }
+}
