@@ -2416,3 +2416,30 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
   .mobile-home-mascot, .mobile-home-greeting #scroll-title { transition: none; }
   .mobile-home-greeting .typewriter-animation { animation: none; }
 }
+
+/* Physical-phone refinement. Natural document scrolling prevents a partially
+   visible media panel from consuming the gesture and skipping to another card. */
+@media (max-width: 768px) {
+  .mobile-home-intro, .mobile-home-roles { justify-content: center; gap: clamp(1rem, 4svh, 2rem); padding-bottom: 1rem; }
+  .mobile-home-greeting, .mobile-home-role-content { flex: 0 0 auto; padding-block: 0; }
+  .mobile-home-role-mascot { height: clamp(95px, 20svh, 190px); }
+  .mobile-home-mascot { height: clamp(145px, 31svh, 300px); }
+  .mobile-showcase-page .portfolio-header { padding-block: 1.1rem .9rem; }
+  .mobile-showcase-page .portfolio-header h1::after { margin-block: .55rem .65rem; }
+  .mobile-showcase-page .portfolio-content { padding-top: .4rem; }
+  .mobile-showcase-page .portfolio-mobile-project-controls { position: sticky; top: 64px; z-index: 20; background: #fff; border-bottom: 1px solid #eee; padding: .35rem .2rem; margin-bottom: .7rem; }
+  .mobile-project-feed { display: grid; gap: 1rem; min-width: 0; }
+  .mobile-project-slide { scroll-margin-top: 126px; min-width: 0; }
+  .mobile-showcase-page[data-publication="true"] .mobile-project-slide { scroll-margin-top: 70px; }
+  .portfolio-mobile-showcase { gap: .75rem; }
+  .portfolio-mobile-showcase h2 { font-size: clamp(1.3rem, 5.1vw, 1.65rem); line-height: 1.2; }
+  .portfolio-mobile-showcase .project-media-open { aspect-ratio: 16 / 10; max-height: clamp(125px, 25svh, 210px); }
+  .portfolio-mobile-showcase .project-media-caption { font-family: var(--font-secondary); font-size: .81rem; padding-top: .5rem; }
+  .portfolio-mobile-showcase .portfolio-button { margin-top: 0; }
+  .mobile-showcase-page[data-publication="true"] .project-media-open { aspect-ratio: 4 / 3; }
+}
+@media (max-width: 768px) and (min-height: 700px) {
+  html:has(.mobile-project-feed[data-projects="true"]) { scroll-snap-type: y proximity; }
+  .mobile-project-feed[data-projects="true"] .mobile-project-slide { scroll-snap-align: start; scroll-snap-stop: always; }
+  .mobile-showcase-page[data-publication="false"] .portfolio-header { scroll-snap-align: start; scroll-margin-top: 64px; }
+}

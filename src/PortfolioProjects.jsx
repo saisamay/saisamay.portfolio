@@ -151,13 +151,6 @@ function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
     if (target && Math.abs(region.scrollTop - target.offsetTop) > 1) region.scrollTop = target.offsetTop;
   }, [initialIndex, location.key]);
 
-  const moveProject = delta => {
-    const region = regionRef.current;
-    const slide = region?.children[indexRef.current + delta];
-    if (!slide) return;
-    region.scrollTo({ top: slide.offsetTop, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-  };
-
   const onScroll = event => {
     const region = event.currentTarget;
     let nearest = 0;
@@ -177,11 +170,6 @@ function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
   return <main className="portfolio-page">
     <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
     <div className="portfolio-content">
-      {!publications && <div className="portfolio-mobile-project-controls" aria-label="Browse projects">
-        <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => moveProject(-1)}>↑</button>
-        <span aria-live="polite">{index + 1} / {entries.length} · Swipe to browse</span>
-        <button type="button" aria-label="Next project" disabled={index === entries.length - 1} onClick={() => moveProject(1)}>↓</button>
-      </div>}
       <div className="portfolio-project-feed" ref={regionRef} role="region" tabIndex={0}
         aria-label={publications ? 'Publications, scroll to move between papers' : 'Projects, scroll to move between projects'} onScroll={onScroll}>
         {entries.map(({ section, item, slug }) => <section className="portfolio-project-slide" key={slug}>
@@ -197,12 +185,88 @@ function ProjectFeed({ initialSection, requestedSlug, publications = false }) {
   </main>;
 }
 
-export default function PortfolioProjects({ publications = false }) {
+// Phone layout uses the document's natural scroll; large cards never trap a swipe.
+function MobileProjectFeed({ initialSection, requestedSlug, publications = false }) {
+  const entries = publications ? publicationEntries : projectEntries;
+  const initialIndex = Math.max(0, entries.findIndex(entry => requestedSlug
+    ? entry.slug === requestedSlug : entry.section.id === initialSection));
+  const [index, setIndex] = useState(initialIndex);
+  const regionRef = useRef(null);
+  const controlsRef = useRef(null);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const ownHash = useRef(null);
+  const settling = useRef(false);
+
+  useEffect(() => {
+    if (ownHash.current === location.hash) { ownHash.current = null; return; }
+    setIndex(initialIndex);
+    settling.current = true;
+    const frame = requestAnimationFrame(() => {
+      const slide = regionRef.current?.children[initialIndex];
+      if (slide && initialIndex > 0) slide.scrollIntoView({ block: 'start', behavior: 'instant' });
+      else window.scrollTo({ top: 0, behavior: 'instant' });
+      settling.current = false;
+    });
+    return () => { cancelAnimationFrame(frame); settling.current = false; };
+  }, [initialIndex, location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (publications) return;
+    let timer;
+    const read = () => {
+      const cards = Array.from(regionRef.current?.children || []);
+      if (!cards.length) return;
+      const edge = (controlsRef.current?.getBoundingClientRect().bottom || 64) + 20;
+      let active = 0;
+      cards.forEach((card, i) => { if (card.getBoundingClientRect().top <= edge) active = i; });
+      setIndex(active);
+      const hash = projectHash(entries[active].slug);
+      if (location.hash !== hash) {
+        ownHash.current = hash;
+        navigate({ pathname: location.pathname, search: location.search, hash }, { replace: true, preventScrollReset: true });
+      }
+    };
+    const onScroll = () => {
+      if (settling.current) return;
+      clearTimeout(timer);
+      timer = setTimeout(read, 120);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => { clearTimeout(timer); window.removeEventListener('scroll', onScroll); };
+  }, [location.hash, location.pathname, location.search, navigate, publications, entries]);
+
+  const move = delta => {
+    const next = Math.max(0, Math.min(entries.length - 1, index + delta));
+    const card = regionRef.current?.children[next];
+    if (!card) return;
+    card.scrollIntoView({ block: 'start', behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
+  };
+
+  return <main className="portfolio-page mobile-showcase-page" data-publication={publications}>
+    <PortfolioHeader title={publications ? 'Publications' : 'My Projects'} description={publications ? 'Research and technical writing.' : 'Selected work in software, applied AI, and interaction design.'} />
+    <div className="portfolio-content">
+      {!publications && <div className="portfolio-mobile-project-controls" ref={controlsRef} aria-label="Browse projects">
+        <button type="button" aria-label="Previous project" disabled={index === 0} onClick={() => move(-1)}>↑</button>
+        <span aria-live="polite">{index + 1} / {entries.length} · Scroll to explore</span>
+        <button type="button" aria-label="Next project" disabled={index === entries.length - 1} onClick={() => move(1)}>↓</button>
+      </div>}
+      <div className="mobile-project-feed" ref={regionRef} data-projects={!publications} role="region" aria-label={publications ? 'Publications' : 'Projects'}>
+        {entries.map(({ section, item, slug }) => <section key={slug} className="mobile-project-slide">
+          <PortfolioShowcase item={item} slug={slug} detailPath={pathOf(section) + '/' + slug} active publication={publications} mobile />
+        </section>)}
+      </div>
+    </div>
+  </main>;
+}
+
+export default function PortfolioProjects({ publications = false, mobile = false }) {
+  const Feed = mobile ? MobileProjectFeed : ProjectFeed;
   const { hash } = useLocation();
   const { sectionSlug, itemSlug } = useParams();
   if (publications) {
     const requestedSlug = hash.startsWith('#publication-') ? hash.slice('#publication-'.length) : undefined;
-    return <ProjectFeed key="publications" requestedSlug={requestedSlug} publications />;
+    return <Feed key="publications" requestedSlug={requestedSlug} publications />;
   }
   const section = publications ? sections.find(entry => entry.id === 'publications-page')
     : sections.find(entry => slugs[entry.id] === sectionSlug);
@@ -229,7 +293,7 @@ export default function PortfolioProjects({ publications = false }) {
 
   if (!publications && (!section || isProjectSection(section))) {
     const requestedSlug = hash.startsWith('#project-') ? hash.slice('#project-'.length) : undefined;
-    return <ProjectFeed key="projects" initialSection={section?.id} requestedSlug={requestedSlug} />;
+    return <Feed key="projects" initialSection={section?.id} requestedSlug={requestedSlug} />;
   }
 
   // Experience and Publications remain independent portfolio pages.

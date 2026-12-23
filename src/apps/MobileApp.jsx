@@ -14,10 +14,10 @@ const MobileApp = () => {
       <PortfolioScroll />
       <Routes>
         <Route path="/" element={<Home />} />
-        <Route path="/projects" element={<Projects />} />
-        <Route path="/projects/:sectionSlug" element={<Projects />} />
-        <Route path="/projects/:sectionSlug/:itemSlug" element={<Projects />} />
-        <Route path="/publications" element={<Projects publications />} />
+        <Route path="/projects" element={<Projects mobile />} />
+        <Route path="/projects/:sectionSlug" element={<Projects mobile />} />
+        <Route path="/projects/:sectionSlug/:itemSlug" element={<Projects mobile />} />
+        <Route path="/publications" element={<Projects publications mobile />} />
         <Route path="/about" element={<About />} />
         <Route path="/contact" element={<Contact />} />
       </Routes>

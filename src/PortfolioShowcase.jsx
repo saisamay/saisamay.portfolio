@@ -100,7 +100,22 @@ function MediaGallery({ slug, name, active }) {
   </div>;
 }
 
-export default function PortfolioShowcase({ item, slug, detailPath, active, publication = false }) {
+const mobileSummaries = {
+  'arduino-smart-home': 'Arduino Uno prototype that monitors gas, flame, rain and light, with local alarms and automatic night lighting.',
+  'kiro': 'Swipe through games, play instantly, and create games from prompts in one Android platform.',
+  'jody': 'A job application workspace that finds and reviews listings, then prepares tailored application materials.',
+  'beyond-words': 'A voice companion that responds to the words and emotion in a conversation.',
+  'kiro-interaction-design': 'A game-first feed, full-screen player, and a prompt-to-play creation flow.',
+  'interactive-portfolio': 'A playful role-selection homepage, scroll-snap showcases, and responsive layouts.',
+};
+
+export default function PortfolioShowcase({ item, slug, detailPath, active, publication = false, mobile = false }) {
+  if (mobile && !publication) return <article className="portfolio-card portfolio-mobile-showcase">
+    <h2>{item.name}</h2>
+    <MediaGallery slug={slug} name={item.name} active={active} />
+    <p>{mobileSummaries[slug] || item.description}</p>
+    <Link className="portfolio-button" to={detailPath} aria-label={'View ' + item.name}>View project<span aria-hidden="true">→</span></Link>
+  </article>;
   return <article className="portfolio-showcase portfolio-card" data-active={active}>
     <div className="portfolio-showcase-copy">
       <h2>{item.name}</h2>
