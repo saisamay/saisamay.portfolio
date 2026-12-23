@@ -2490,3 +2490,23 @@ a.portfolio-section-chip:hover { border-color: var(--section-ink); }
 @media (max-width: 768px) and (prefers-reduced-motion: reduce) {
   .mobile-home-stage .mobile-home-greeting, .mobile-home-stage .mobile-home-role-content { animation: none; }
 }
+
+/* Use one truly fixed mascot, independent of the scroll stage or Chrome's
+   expanding address bar. The orange footer layers over it as on desktop. */
+@media (max-width: 768px) {
+  .mobile-home { --mobile-mascot-height: clamp(108px, calc(50vh - 118px), 315px); }
+  .mobile-home-stage { padding-bottom: var(--mobile-mascot-height); }
+  .mobile-home > .mobile-home-mascot { position: fixed; z-index: var(--z-interactive); left: 50%; bottom: 0; height: var(--mobile-mascot-height); width: auto; max-width: 94vw; pointer-events: none; transform: translate(-50%, 35px); }
+  .mobile-home > .mobile-home-mascot.is-ready { transform: translateX(-50%); }
+  .mobile-home-stage .mobile-home-greeting .typewriter-animation { font-size: clamp(2.1rem, 10.7vw, 3.8rem); }
+  .mobile-home-stage .mobile-home-greeting #scroll-title { font-size: clamp(3.75rem, 20vw, 6.9rem); }
+  .mobile-home-stage .mobile-home-role-greeting { font-size: clamp(1.9rem, 8.8vw, 3rem); }
+  .mobile-home-stage .mobile-home-drop-zone .placeholder-text, .mobile-home-stage .mobile-home-chosen { font-size: clamp(1.6rem, 7.5vw, 2.35rem); }
+  .mobile-app-container .footer-links { flex-wrap: nowrap; gap: clamp(.4rem, 2.9vw, .85rem); }
+  .mobile-app-container .footer-links .link-separator { display: inline; flex: none; }
+}
+@supports (height: 100svh) {
+  @media (max-width: 768px) {
+    .mobile-home { --mobile-mascot-height: clamp(108px, calc(50svh - 118px), 315px); }
+  }
+}

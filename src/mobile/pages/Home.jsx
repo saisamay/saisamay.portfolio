@@ -118,9 +118,9 @@ export default function Home() {
         <p id="mobile-role-hint" className="mobile-home-role-hint">{keyboardRole ? 'Select Drop to explore ' + keyboardRole + '.' : 'Drag a role into the greeting to explore.'}</p>
       </div>}
         </div>
-        <img className={`mobile-home-mascot${ready ? ' is-ready' : ''}`} src="/Assets/wavingDude.gif" width="630" height="844" alt="" />
       </div>
     </section>
+    <img className={`mobile-home-mascot${ready ? ' is-ready' : ''}`} src="/Assets/wavingDude.gif" width="630" height="844" alt="" />
     {ghost && dragged && createPortal(<span className="mobile-role-drag-ghost" style={{ left: ghost.x, top: ghost.y }} aria-hidden="true">[{dragged}]</span>, document.body)}
     <HomeRolePreview role={selected} onClose={() => setSelected(null)} />
   </main>;
